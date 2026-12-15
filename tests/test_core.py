@@ -46,6 +46,18 @@ def test_pair_kinds_and_containment_direction():
     assert (row.older, row.younger) == (0, 1)
 
 
+def test_uncounted_craters_still_remove_area():
+    from mcgraph.ages import interior_counts
+    k = R_MARS_KM * np.pi / 180
+    df = _cat([[0, 10, 100], [0, 10 + 10 / k, 20], [0, 10 - 20 / k, 10]])
+    p = find_pairs(df); p["vote"] = 0
+    e = edge_table(p)
+    full = interior_counts(df, p, e, [0]).loc[0]
+    part = interior_counts(df, p, e, [0], uncounted=np.array([False, True, False])).loc[0]
+    assert (full["k_1"], part["k_1"]) == (2, 1)
+    assert part["L_1"] == full["L_1"]
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_"):

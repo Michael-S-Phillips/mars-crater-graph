@@ -1,0 +1,85 @@
+{
+ "pairs": {
+  "undecided": 3647,
+  "ordered": 110,
+  "reversed": 78
+ },
+ "interior_bins_tested": 444,
+ "all_tested_mean_n_sigma": -0.627,
+ "older": {
+  "reversed": {
+   "interior_bins": 145,
+   "median_count": 8.0,
+   "mean_n_sigma": -0.585,
+   "95": [
+    -0.818,
+    -0.357
+   ],
+   "share_below_-2": 0.152
+  },
+  "ordered_count_matched": {
+   "interior_bins": 209,
+   "mean_n_sigma": -0.886,
+   "95": [
+    -1.096,
+    -0.676
+   ],
+   "share_below_-2": 0.165
+  },
+  "ordered": {
+   "median_count": 9.0,
+   "mean_n_sigma": -0.902
+  }
+ },
+ "younger": {
+  "reversed": {
+   "interior_bins": 61,
+   "median_count": 4.0,
+   "mean_n_sigma": -0.608,
+   "95": [
+    -0.899,
+    -0.324
+   ],
+   "share_below_-2": 0.131
+  },
+  "ordered_count_matched": {
+   "interior_bins": 49,
+   "mean_n_sigma": 0.171,
+   "95": [
+    -0.128,
+    0.494
+   ],
+   "share_below_-2": 0.017
+  },
+  "ordered": {
+   "median_count": 4.0,
+   "mean_n_sigma": -0.12
+  }
+ },
+ "craterstats_check": [
+  {
+   "host": 147087,
+   "n": 407,
+   "craterstats_n_sigma": -3.72,
+   "this_script": -4.74
+  },
+  {
+   "host": 232532,
+   "n": 78,
+   "craterstats_n_sigma": -2.64,
+   "this_script": -2.43
+  },
+  {
+   "host": 333131,
+   "n": 19,
+   "craterstats_n_sigma": -0.97,
+   "this_script": -0.89
+  },
+  {
+   "host": 188820,
+   "n": 3,
+   "craterstats_n_sigma": 0.68,
+   "this_script": 0.57
+  }
+ ]
+}

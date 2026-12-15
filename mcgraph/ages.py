@@ -95,7 +95,7 @@ def _disk_points(n=1500, seed=0):
 
 
 def interior_counts(cat: pd.DataFrame, pairs: pd.DataFrame, edges: pd.DataFrame,
-                    hosts, dmins=(1.0, 1.5, 2.0, 3.0), n_pts=1500, dgrid_n=60, members=None):
+                    hosts, dmins=(1.0, 1.5, 2.0, 3.0), n_pts=1500, dgrid_n=60, members=None, uncounted=None):
     """Interior crater counts and exposure Lambda for each host crater.
 
     cat    catalog with lat, lon, D_km, x, y, z (index = node)
@@ -106,6 +106,8 @@ def interior_counts(cat: pd.DataFrame, pairs: pd.DataFrame, edges: pd.DataFrame,
     tau), the host area, and the number of excluded superposed craters.
     members  optional list; if given, (host, crater, D_km) is appended for every
              counted crater >= min(dmins)
+    uncounted  optional bool array (one per catalog row): craters never counted, such as
+             secondaries. They still remove the area they excavated from A_eff.
     """
     xyz = cat[["x", "y", "z"]].to_numpy()
     lat, lon, D = cat.lat.to_numpy(), cat.lon.to_numpy(), cat.D_km.to_numpy()
@@ -143,6 +145,8 @@ def interior_counts(cat: pd.DataFrame, pairs: pd.DataFrame, edges: pd.DataFrame,
             covered = ((dd < ex_r[None, :]) & (ex_D[None, :] > iD[:, None])).any(axis=1)
         else:
             covered = np.zeros(0, bool)
+        if uncounted is not None:
+            covered = covered | uncounted[cand][inside]
         # A_eff(D): fraction of the interior not inside a superposed crater larger than D
         big = ex_D >= min(dmins)
         qx, qy = px * rh, py * rh

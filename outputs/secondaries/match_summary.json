@@ -1,0 +1,31 @@
+{
+ "v2_craters": 384278,
+ "v2_flagged": 73039,
+ "catalog_craters": 385049,
+ "id_found": 383944,
+ "id_flagged_unchecked": 72997,
+ "id_found_but_different_crater": 199,
+ "match": {
+  "id": 383745,
+  "none": 1204,
+  "position": 100
+ },
+ "flagged": 72988,
+ "flags_changed_by_position_check": 9,
+ "unmatched_by_size": {
+  "1-2": 837,
+  "2-3": 188,
+  "3-5": 49,
+  "5-10": 37,
+  ">=10": 93
+ },
+ "flagged_fraction_by_size": {
+  "1-2": 0.2367,
+  "2-3": 0.1774,
+  "3-5": 0.0963,
+  "5-10": 0.026,
+  ">=10": 0.0041
+ },
+ "v2_unused": 433,
+ "v2_unused_flagged": 51
+}

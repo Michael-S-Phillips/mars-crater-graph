@@ -1,0 +1,66 @@
+{
+ "relations_ge100": {
+  "cumulative_slope": -1.083,
+  "sigma": 0.155,
+  "N": 49,
+  "min": 100.0,
+  "max": null,
+  "model": "pareto"
+ },
+ "relations_ge100_truncated_at_max": {
+  "cumulative_slope": -1.006,
+  "sigma": 0.171,
+  "N": 49,
+  "min": 100.0,
+  "max": 5694.0,
+  "model": "truncated_pareto"
+ },
+ "catalog_40_362km": {
+  "cumulative_slope": -2.458,
+  "sigma": 0.045,
+  "N": 3416,
+  "min": 40.0,
+  "max": 362.0,
+  "model": "truncated_pareto"
+ },
+ "catalog_40_362km_unbounded": {
+  "cumulative_slope": -2.519,
+  "sigma": 0.043,
+  "N": 3416,
+  "min": 40.0,
+  "max": null,
+  "model": "pareto"
+ },
+ "relations_ge50": {
+  "cumulative_slope": -1.114,
+  "sigma": 0.107,
+  "N": 109,
+  "min": 50.0,
+  "max": null,
+  "model": "pareto"
+ },
+ "relations_ge75": {
+  "cumulative_slope": -1.166,
+  "sigma": 0.137,
+  "N": 72,
+  "min": 75.0,
+  "max": null,
+  "model": "pareto"
+ },
+ "relations_ge150": {
+  "cumulative_slope": -1.17,
+  "sigma": 0.201,
+  "N": 34,
+  "min": 150.0,
+  "max": null,
+  "model": "pareto"
+ },
+ "relations_ge200": {
+  "cumulative_slope": -1.207,
+  "sigma": 0.241,
+  "N": 25,
+  "min": 200.0,
+  "max": null,
+  "model": "pareto"
+ }
+}

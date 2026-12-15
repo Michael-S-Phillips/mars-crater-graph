@@ -1,0 +1,98 @@
+{
+ "edges": 77661,
+ "overlap_edges": 15686,
+ "overlap_edges_both_small": 2542,
+ "of_which_one_or_both_flagged_secondary": 1782,
+ "of_which_both_flagged": 1652,
+ "groups_ge3": 629,
+ "linear_groups": 321,
+ "linear_groups_expected_by_chance": 208.8,
+ "craters_in_groups_ge3": 2055,
+ "craters_in_linear_groups": 1021,
+ "flagged_fraction_linear_groups": 0.865,
+ "flagged_fraction_other_groups": 0.848,
+ "flagged_fraction_all_under_dmax": 0.227,
+ "small_overlap_edges_in_linear_groups": 241,
+ "depth_counts_all": {
+  "0": 15750,
+  "1": 60660,
+  "2": 6691,
+  "3": 266,
+  "4": 3
+ },
+ "without_linear_group_edges": {
+  "edges_removed": 241,
+  "depth_counts": {
+   "0": 15563,
+   "1": 60511,
+   "2": 6664,
+   "3": 260,
+   "4": 1
+  },
+  "craters_losing_depth": 222,
+  "depth_ge2_before_after": [
+   6960,
+   6925
+  ],
+  "depth_ge3_before_after": [
+   269,
+   261
+  ]
+ },
+ "without_small_overlap_edges": {
+  "edges_removed": 2542,
+  "depth_counts": {
+   "0": 13635,
+   "1": 58884,
+   "2": 6423,
+   "3": 220
+  },
+  "craters_losing_depth": 2442,
+  "depth_ge2_before_after": [
+   6960,
+   6643
+  ],
+  "depth_ge3_before_after": [
+   269,
+   220
+  ]
+ },
+ "without_edges_touching_flagged_secondaries": {
+  "edges_removed": 15808,
+  "depth_counts": {
+   "0": 13510,
+   "1": 49368,
+   "2": 5411,
+   "3": 214,
+   "4": 1
+  },
+  "craters_losing_depth": 12660,
+  "depth_ge2_before_after": [
+   6960,
+   5626
+  ],
+  "depth_ge3_before_after": [
+   269,
+   215
+  ]
+ },
+ "without_small_overlap_edges_touching_flagged": {
+  "edges_removed": 1782,
+  "depth_counts": {
+   "0": 14269,
+   "1": 59404,
+   "2": 6509,
+   "3": 232,
+   "4": 1
+  },
+  "craters_losing_depth": 1712,
+  "depth_ge2_before_after": [
+   6960,
+   6742
+  ],
+  "depth_ge3_before_after": [
+   269,
+   233
+  ]
+ }
+}

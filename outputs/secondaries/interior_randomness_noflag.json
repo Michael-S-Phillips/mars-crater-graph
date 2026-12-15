@@ -1,0 +1,59 @@
+{
+ "pairs": {
+  "undecided": 3704,
+  "reversed": 75,
+  "ordered": 56
+ },
+ "interior_bins_tested": 317,
+ "all_tested_mean_n_sigma": -0.291,
+ "older": {
+  "reversed": {
+   "interior_bins": 138,
+   "median_count": 9.0,
+   "mean_n_sigma": -0.318,
+   "95": [
+    -0.501,
+    -0.129
+   ],
+   "share_below_-2": 0.072
+  },
+  "ordered_count_matched": {
+   "interior_bins": 121,
+   "mean_n_sigma": -0.387,
+   "95": [
+    -0.602,
+    -0.164
+   ],
+   "share_below_-2": 0.075
+  },
+  "ordered": {
+   "median_count": 9.0,
+   "mean_n_sigma": -0.438
+  }
+ },
+ "younger": {
+  "reversed": {
+   "interior_bins": 48,
+   "median_count": 4.0,
+   "mean_n_sigma": -0.266,
+   "95": [
+    -0.553,
+    0.005
+   ],
+   "share_below_-2": 0.062
+  },
+  "ordered_count_matched": {
+   "interior_bins": 26,
+   "mean_n_sigma": 0.518,
+   "95": [
+    0.096,
+    0.906
+   ],
+   "share_below_-2": 0.04
+  },
+  "ordered": {
+   "median_count": 4.0,
+   "mean_n_sigma": 0.231
+  }
+ }
+}
