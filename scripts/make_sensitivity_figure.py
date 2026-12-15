@@ -1,0 +1,56 @@
+"""Figure: sensitivity of the degradation fit (fitted rates and crosscut depth contrast).
+
+  python scripts/make_sensitivity_figure.py --out outputs --fig figures
+"""
+import argparse, json, os
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); ap.add_argument("--fig", required=True)
+a = ap.parse_args()
+V = [("sens_base", "Baseline: diffusion, step at 3.7 Ga"),
+     ("sens_ejfill2", "+ partial ejecta fill"),
+     ("sens_torn085b", "Deeper fresh depth (median 0.85)"),
+     ("sens_tornb", "Deeper fresh depth (median 1.0)"),
+     ("sens_ramp", "Gradual decline (0.3 Gyr wide)"),
+     ("sens_linear", "Early infill in place of diffusion")]
+INK, INK2, MUTED, GRID, BLUE, ORANGE = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#2a78d6", "#eb6834"
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": MUTED,
+                     "axes.labelcolor": INK2, "xtick.color": MUTED, "ytick.color": MUTED,
+                     "axes.spines.top": False, "axes.spines.right": False})
+fig, axs = plt.subplots(1, 2, figsize=(11, 3.9), gridspec_kw={"width_ratios": [1, 1]})
+ypos = np.arange(len(V))[::-1]
+rows = []
+for (tag, lab), yy in zip(V, ypos):
+    j = json.load(open(os.path.join(a.out, f"sim_score_fit_{tag}.json")))
+    b, F = j["best"], j["fit"]
+    rows.append((lab, b, F["xcut_frac"], F["dev_sfd"] + F["dev_q"] + F["dev_score"]))
+    ax = axs[0]
+    ax.plot(b["kappa_late"], yy, "o", color=BLUE, ms=7, mec="white")
+    ax.text(b["kappa_late"] * 1.12, yy, f"{b['kappa_late']:.0f}", va="center", fontsize=7.5, color=INK2)
+    ax = axs[1]
+    ax.plot(F["xcut_frac"], yy, "o", color=ORANGE if tag == "sens_linear" else BLUE, ms=7, mec="white")
+    ax.text(F["xcut_frac"] + 0.008, yy + 0.18, f"{F['xcut_frac']:.2f}", fontsize=7.5, color=INK2)
+ax = axs[0]
+ax.axvspan(0.1, 10, color=GRID, alpha=0.6, lw=0)
+ax.text(0.13, ypos[-1] - 0.45, "depth-only\nbound (≤10)", fontsize=7, color=MUTED, va="bottom")
+ax.set_xscale("log"); ax.set_xlim(0.1, 600)
+ax.set_yticks(ypos); ax.set_yticklabels([r[0] for r in rows], fontsize=8)
+ax.set_xlabel("Fitted late diffusivity, κ_late (m²/Myr)")
+ax.set_title("a  Post-3.7 Ga degradation rate", loc="left", fontsize=9.5, color=INK)
+ax = axs[1]
+ax.axvspan(0.65, 0.83, color=GRID, alpha=0.8, lw=0)
+ax.axvline(0.72, color=INK2, lw=1, ls=(0, (3, 2)))
+ax.text(0.722, ypos[0] + 0.45, "Kite (2015b),\nSinus Sabaeus", fontsize=7, color=INK2, va="bottom")
+ax.text(0.655, ypos[-1] - 0.45, "observed range", fontsize=7, color=MUTED, va="bottom")
+ax.set_xlim(0.45, 0.9); ax.set_yticks(ypos); ax.set_yticklabels([])
+ax.set_ylim(ypos[-1] - 0.6, ypos[0] + 1.2); axs[0].set_ylim(ypos[-1] - 0.6, ypos[0] + 1.2)
+ax.set_xlabel("Overlapping pairs ≥10 km with the younger crater deeper")
+ax.set_title("b  Crosscut depth contrast", loc="left", fontsize=9.5, color=INK)
+for axx in axs:
+    axx.grid(axis="x", color=GRID, lw=0.6); axx.set_axisbelow(True)
+fig.tight_layout()
+fig.savefig(os.path.join(a.fig, "fig_sensitivity.png"), dpi=200)
+for r in rows: print(r[0], r[1], round(r[2], 3), round(r[3]))
