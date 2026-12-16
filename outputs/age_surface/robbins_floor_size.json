@@ -1,0 +1,33 @@
+{
+ ">=3 km": {
+  "craters": 73,
+  "counted": 1904,
+  "stacked_age": 3.8187920745566672,
+  "median_diff_to_rim": -0.19684013443464732
+ },
+ ">=5 km": {
+  "craters": 70,
+  "counted": 1084,
+  "stacked_age": 3.849262922309859,
+  "median_diff_to_rim": -0.1611739308973219
+ },
+ ">=8 km": {
+  "craters": 65,
+  "counted": 683,
+  "stacked_age": 3.859005883441187,
+  "median_diff_to_rim": -0.14428492720618813
+ },
+ ">=10 km": {
+  "craters": 63,
+  "counted": 543,
+  "stacked_age": 3.8605327182516236,
+  "median_diff_to_rim": -0.15445618998823862
+ },
+ ">=15 km": {
+  "craters": 54,
+  "counted": 336,
+  "stacked_age": 3.8625185821791503,
+  "median_diff_to_rim": -0.1324171492774322
+ },
+ "median_rim_age": 4.01
+}

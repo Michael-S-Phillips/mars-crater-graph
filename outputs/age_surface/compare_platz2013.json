@@ -1,0 +1,57 @@
+{
+ "large_vs_oldest": {
+  "n": 48,
+  "spearman": 0.7307934226410412,
+  "median_diff": 0.013299999999999867,
+  "median_abs_diff": 0.09839999999999982,
+  "within_0p1": 0.5208333333333334
+ },
+ "small_vs_oldest": {
+  "n": 48,
+  "spearman": 0.7787525896564287,
+  "median_diff": -0.07865000000000011,
+  "median_abs_diff": 0.12315000000000009,
+  "within_0p1": 0.4583333333333333
+ },
+ "large_vs_oldest_overlap_68": 0.5625,
+ "small_vs_second": {
+  "n": 44,
+  "spearman": 0.6536970612072563,
+  "median_diff": 0.7852499999999998,
+  "median_abs_diff": 0.7852499999999998,
+  "within_0p1": 0.11363636363636363
+ },
+ "noachian_second_age": [
+  3.0812,
+  3.55,
+  3.7788
+ ],
+ "noachian_T_small_between": 0.7058823529411765,
+ "noachian_like": {
+  "n": 17,
+  "large": {
+   "n": 17,
+   "spearman": 0.3574674525167603,
+   "median_diff": -0.0719000000000003,
+   "median_abs_diff": 0.0719000000000003,
+   "within_0p1": 0.6470588235294118
+  }
+ },
+ "oldest_by_site_units": {
+  "A": {
+   "n": 9,
+   "published": 3.46,
+   "model": 3.4781
+  },
+  "H": {
+   "n": 21,
+   "published": 3.65,
+   "model": 3.663
+  },
+  "N": {
+   "n": 18,
+   "published": 3.935,
+   "model": 3.91775
+  }
+ }
+}

@@ -1,0 +1,416 @@
+{
+ "error_meter": {
+  "rim_overlap_edges": 15686,
+  "larger_is_younger": 1861,
+  "confirmed_by_second_path": 270,
+  "agreeing": 270,
+  "confirmed_with_larger_younger": 0,
+  "flips": {
+   "random": {
+    "0.002": {
+     "p_no_cycle": 0.5825,
+     "mean_nodes_in_cycles": 1.105
+    },
+    "0.004": {
+     "p_no_cycle": 0.3175,
+     "mean_nodes_in_cycles": 2.2325
+    },
+    "0.006": {
+     "p_no_cycle": 0.17,
+     "mean_nodes_in_cycles": 3.555
+    },
+    "0.008": {
+     "p_no_cycle": 0.105,
+     "mean_nodes_in_cycles": 4.5675
+    },
+    "0.01": {
+     "p_no_cycle": 0.085,
+     "mean_nodes_in_cycles": 5.555
+    },
+    "0.012": {
+     "p_no_cycle": 0.03,
+     "mean_nodes_in_cycles": 6.4125
+    },
+    "0.015": {
+     "p_no_cycle": 0.015,
+     "mean_nodes_in_cycles": 8.485
+    },
+    "0.02": {
+     "p_no_cycle": 0.0025,
+     "mean_nodes_in_cycles": 11.2725
+    },
+    "0.05": {
+     "p_no_cycle": 0.0,
+     "mean_nodes_in_cycles": 28.665
+    }
+   },
+   "toward_smaller_is_younger": {
+    "0.002": {
+     "p_no_cycle": 1.0,
+     "mean_nodes_in_cycles": 0.0
+    },
+    "0.004": {
+     "p_no_cycle": 1.0,
+     "mean_nodes_in_cycles": 0.0
+    },
+    "0.006": {
+     "p_no_cycle": 1.0,
+     "mean_nodes_in_cycles": 0.0
+    },
+    "0.008": {
+     "p_no_cycle": 1.0,
+     "mean_nodes_in_cycles": 0.0
+    },
+    "0.01": {
+     "p_no_cycle": 1.0,
+     "mean_nodes_in_cycles": 0.0
+    },
+    "0.012": {
+     "p_no_cycle": 1.0,
+     "mean_nodes_in_cycles": 0.0
+    },
+    "0.015": {
+     "p_no_cycle": 1.0,
+     "mean_nodes_in_cycles": 0.0
+    },
+    "0.02": {
+     "p_no_cycle": 1.0,
+     "mean_nodes_in_cycles": 0.0
+    },
+    "0.05": {
+     "p_no_cycle": 1.0,
+     "mean_nodes_in_cycles": 0.0
+    }
+   }
+  }
+ },
+ "inferred": {
+  "unresolved_overlap": {
+   "pairs": 11025,
+   "smaller_younger": 44,
+   "larger_younger": 6
+  },
+  "ejecta_zone": {
+   "pairs": 291097,
+   "smaller_younger": 2474,
+   "larger_younger": 4
+  },
+  "touch": {
+   "pairs": 2778,
+   "smaller_younger": 16,
+   "larger_younger": 0
+  }
+ },
+ "connectivity": {
+  "now": {
+   "pieces_with_links": 14415,
+   "isolated": 301679,
+   "largest": 6146,
+   "second": 1152,
+   "largest_fraction": 0.01596160488665079
+  },
+  "plus_unresolved_overlaps": {
+   "pieces_with_links": 17367,
+   "isolated": 290467,
+   "largest": 6174,
+   "second": 1178,
+   "largest_fraction": 0.016034322904357627
+  },
+  "plus_ejecta_to_1.2r": {
+   "added": 28492,
+   "pieces_with_links": 17072,
+   "isolated": 270156,
+   "largest": 7918,
+   "second": 1696,
+   "largest_fraction": 0.02056361657866921
+  },
+  "plus_ejecta_to_1.4r": {
+   "added": 72097,
+   "pieces_with_links": 16701,
+   "isolated": 241950,
+   "largest": 9789,
+   "second": 2821,
+   "largest_fraction": 0.025422738404722516
+  },
+  "plus_ejecta_to_1.6r": {
+   "added": 124900,
+   "pieces_with_links": 15754,
+   "isolated": 213270,
+   "largest": 12006,
+   "second": 5525,
+   "largest_fraction": 0.031180447163867454
+  },
+  "plus_ejecta_to_1.8r": {
+   "added": 186642,
+   "pieces_with_links": 14710,
+   "isolated": 185244,
+   "largest": 14319,
+   "second": 10749,
+   "largest_fraction": 0.03718747484086441
+  },
+  "plus_ejecta_to_2.0r": {
+   "added": 256887,
+   "pieces_with_links": 13580,
+   "isolated": 159377,
+   "largest": 36606,
+   "second": 16337,
+   "largest_fraction": 0.09506841986344595
+  },
+  "plus_ejecta_to_2.25r": {
+   "added": 281542,
+   "pieces_with_links": 14177,
+   "isolated": 150995,
+   "largest": 45331,
+   "second": 20343,
+   "largest_fraction": 0.11772787359530865
+  },
+  "plus_ejecta_to_2.5r": {
+   "added": 288750,
+   "pieces_with_links": 14717,
+   "isolated": 148488,
+   "largest": 57510,
+   "second": 23513,
+   "largest_fraction": 0.1493576142257219
+  },
+  "plus_ejecta_to_2.75r": {
+   "added": 292626,
+   "pieces_with_links": 15106,
+   "isolated": 146979,
+   "largest": 62680,
+   "second": 23585,
+   "largest_fraction": 0.16278447678087724
+  },
+  "plus_ejecta_to_3.0r": {
+   "added": 293875,
+   "pieces_with_links": 15276,
+   "isolated": 146429,
+   "largest": 62739,
+   "second": 23589,
+   "largest_fraction": 0.1629377040324738
+  },
+  "fraction_of_craters_in_largest_at_3r_by_period": {
+   "N": 0.22548605824415527,
+   "H": 0.04594082255007006,
+   "A": 0.0
+  }
+ },
+ "order_known": {
+  "ordered_pairs": 81146,
+  "fraction_of_pairs": 1.0946272124957742e-06,
+  "bits": 29111.75266850207,
+  "bits_total": 6588964.271586949,
+  "fraction_of_bits": 0.004418259299726104,
+  "if_all_ejecta_pairs_smaller_younger": {
+   "dropped_for_cycles": 153,
+   "longest_chain": 12,
+   "ordered_pairs": 498130,
+   "fraction_of_pairs": 6.719575251528356e-06,
+   "fraction_of_bits": 0.013693414590219506
+  },
+  "craters_10km": {
+   "n": 24317,
+   "graph_fraction_of_pairs": 1.137508717094939e-05,
+   "age_model_pairs_at_95pct": 0.04475746166039132,
+   "age_model_pairs_at_84pct": 0.1769447319602578
+  }
+ },
+ "height_width": {
+  "longest_chain": 5,
+  "width_linked": 65275,
+  "linked": 83370
+ },
+ "leverage": {
+  "spearman_leverage_diameter": 0.3122029710761659,
+  "spearman_betweenness_diameter": 0.15578568253818903,
+  "linked_craters_bounded_by_dating_top": {
+   "10": 0.015605133741153892,
+   "100": 0.08077246011754828,
+   "1000": 0.26490344248530645
+  },
+  "articulation_craters": 8286,
+  "top": [
+   {
+    "CRATER_ID": "06-1-018072",
+    "D_km": 198.8189191,
+    "lat": 0.5955017,
+    "lon": 304.7932255,
+    "n_older": 0.0,
+    "n_younger": 170.0
+   },
+   {
+    "CRATER_ID": "03-1-008241",
+    "D_km": 131.343954,
+    "lat": -17.27014764,
+    "lon": 193.2575562,
+    "n_older": 0.0,
+    "n_younger": 164.0
+   },
+   {
+    "CRATER_ID": "06-1-013069",
+    "D_km": 146.0699083,
+    "lat": 10.12942876,
+    "lon": 306.2588899,
+    "n_older": 0.0,
+    "n_younger": 136.0
+   },
+   {
+    "CRATER_ID": "06-1-016483",
+    "D_km": 164.1453065,
+    "lat": 3.188000363,
+    "lon": 307.9781717,
+    "n_older": 0.0,
+    "n_younger": 133.0
+   },
+   {
+    "CRATER_ID": "11-0-011822",
+    "D_km": 198.8975425,
+    "lat": -9.089294429,
+    "lon": 20.52825662,
+    "n_older": 0.0,
+    "n_younger": 129.0
+   },
+   {
+    "CRATER_ID": "03-1-025635",
+    "D_km": 197.0428297,
+    "lat": -38.15849011,
+    "lon": 197.4076033,
+    "n_older": 0.0,
+    "n_younger": 120.0
+   },
+   {
+    "CRATER_ID": "07-0-000804",
+    "D_km": 179.0207562,
+    "lat": -11.46503184,
+    "lon": 356.1011508,
+    "n_older": 0.0,
+    "n_younger": 118.0
+   },
+   {
+    "CRATER_ID": "03-1-006297",
+    "D_km": 143.8368159,
+    "lat": -13.30790115,
+    "lon": 197.4544686,
+    "n_older": 0.0,
+    "n_younger": 111.0
+   },
+   {
+    "CRATER_ID": "11-1-010683",
+    "D_km": 171.0718993,
+    "lat": -23.65207575,
+    "lon": 30.33848196,
+    "n_older": 0.0,
+    "n_younger": 111.0
+   },
+   {
+    "CRATER_ID": "11-0-003866",
+    "D_km": 166.3811271,
+    "lat": -18.23679241,
+    "lon": 1.637581985,
+    "n_older": 0.0,
+    "n_younger": 109.0
+   }
+  ],
+  "top_betweenness": [
+   {
+    "CRATER_ID": "06-0-003688",
+    "D_km": 148.9584461,
+    "lat": 16.09909595,
+    "lon": 347.0474665,
+    "n_older": 1.0,
+    "n_younger": 62.0,
+    "betweenness": 56.0
+   },
+   {
+    "CRATER_ID": "10-1-006424",
+    "D_km": 95.22508997,
+    "lat": 21.94802763,
+    "lon": 12.43682349,
+    "n_older": 2.0,
+    "n_younger": 29.0,
+    "betweenness": 56.0
+   },
+   {
+    "CRATER_ID": "10-1-010751",
+    "D_km": 97.16614646,
+    "lat": 2.825772799,
+    "lon": 50.53335046,
+    "n_older": 2.0,
+    "n_younger": 25.0,
+    "betweenness": 37.0
+   },
+   {
+    "CRATER_ID": "06-0-000613",
+    "D_km": 58.34205636,
+    "lat": 26.23489901,
+    "lon": 352.1993973,
+    "n_older": 1.0,
+    "n_younger": 35.0,
+    "betweenness": 34.0
+   },
+   {
+    "CRATER_ID": "16-2-000283",
+    "D_km": 58.47753096,
+    "lat": -70.6655434,
+    "lon": 162.5619957,
+    "n_older": 1.0,
+    "n_younger": 35.0,
+    "betweenness": 34.0
+   },
+   {
+    "CRATER_ID": "11-0-010285",
+    "D_km": 114.2772337,
+    "lat": -4.299545449,
+    "lon": 72.62605647,
+    "n_older": 1.0,
+    "n_younger": 37.0,
+    "betweenness": 33.0
+   },
+   {
+    "CRATER_ID": "10-1-003684",
+    "D_km": 83.2483456,
+    "lat": 32.13825982,
+    "lon": 16.11100238,
+    "n_older": 1.0,
+    "n_younger": 33.0,
+    "betweenness": 32.0
+   },
+   {
+    "CRATER_ID": "10-0-003127",
+    "D_km": 100.1003835,
+    "lat": 7.136032134,
+    "lon": 60.20374649,
+    "n_older": 1.0,
+    "n_younger": 36.0,
+    "betweenness": 26.0
+   },
+   {
+    "CRATER_ID": "15-1-026318",
+    "D_km": 77.72526587,
+    "lat": -25.06885069,
+    "lon": 142.0774304,
+    "n_older": 2.0,
+    "n_younger": 15.0,
+    "betweenness": 25.0
+   },
+   {
+    "CRATER_ID": "11-0-007719",
+    "D_km": 74.81669655,
+    "lat": -9.18186225,
+    "lon": 42.57241233,
+    "n_older": 2.0,
+    "n_younger": 14.0,
+    "betweenness": 25.0
+   }
+  ]
+ },
+ "communities": {
+  "component": 6146,
+  "root": "07-4-043926",
+  "root_D": 1088.024257,
+  "louvain": 40,
+  "modularity": 0.36723073435298426,
+  "pieces_without_root": 2266,
+  "largest_piece_without_root": 3632,
+  "mean_share_of_links_touching_largest_member": 0.838291074942045
+ }
+}

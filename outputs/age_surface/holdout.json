@@ -1,0 +1,74 @@
+[
+ {
+  "split": 0,
+  "held_out_terrain": 35023,
+  "held_out_floor": 2273,
+  "terrain_bits_per_crater_vs_global": {
+   "one global age": 0.0,
+   "one age per geologic unit": 0.3124862294807047,
+   "independent cells": 0.290676977991562,
+   "smooth field, counts only": 0.36219665174136373,
+   "smooth field, counts + order": 0.3603744616324719,
+   "same, coupling x0.3 across contacts": 0.3623657840058657,
+   "same, coupling x0.05 across contacts": 0.3575677310229056
+  },
+  "floor_bits_per_crater_vs_population_prior": {
+   "terrain only, all": 0.040925559912363664,
+   "terrain only, all, total bits (se)": [
+    93.0237976808026,
+    22.24254417555113
+   ],
+   "terrain only, with an older neighbor": -0.023649766531571623,
+   "terrain only, with an older neighbor, total bits (se)": [
+    -2.435925952751877,
+    4.329225194858808
+   ],
+   "terrain + crater order, all": 0.049069524959551344,
+   "terrain + crater order, all, total bits (se)": [
+    111.53503023306021,
+    22.58872649089405
+   ],
+   "terrain + crater order, with an older neighbor": 0.13559388494248367,
+   "terrain + crater order, with an older neighbor, total bits (se)": [
+    13.966170149075818,
+    5.631494748968616
+   ]
+  }
+ },
+ {
+  "split": 1,
+  "held_out_terrain": 35041,
+  "held_out_floor": 2321,
+  "terrain_bits_per_crater_vs_global": {
+   "one global age": 0.0,
+   "one age per geologic unit": 0.31451006625442013,
+   "independent cells": 0.2904642068483916,
+   "smooth field, counts only": 0.3662378626309042,
+   "smooth field, counts + order": 0.364233568698737,
+   "same, coupling x0.3 across contacts": 0.36654726678821237,
+   "same, coupling x0.05 across contacts": 0.3629722522981075
+  },
+  "floor_bits_per_crater_vs_population_prior": {
+   "terrain only, all": 0.050827534537888755,
+   "terrain only, all, total bits (se)": [
+    117.9707076624398,
+    21.67827560553998
+   ],
+   "terrain only, with an older neighbor": 0.04090399077372173,
+   "terrain only, with an older neighbor, total bits (se)": [
+    4.49943898510939,
+    4.883247072665265
+   ],
+   "terrain + crater order, all": 0.055565764254748344,
+   "terrain + crater order, all, total bits (se)": [
+    128.9681388352709,
+    21.862070197266185
+   ],
+   "terrain + crater order, with an older neighbor": 0.1289579210655386,
+   "terrain + crater order, with an older neighbor, total bits (se)": [
+    14.185371317209245,
+    5.765980602323114
+   ]
+  }
+ }
+]

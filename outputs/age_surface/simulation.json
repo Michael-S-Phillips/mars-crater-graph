@@ -1,0 +1,34 @@
+[
+ {
+  "seed": 0,
+  "craters": 73482,
+  "sigma": 0.9,
+  "range_km": 2800,
+  "terrain_bias_log": 0.0007291316919295764,
+  "terrain_rms_log": 0.14441495697088236,
+  "terrain_rms_log_at_step": 0.2625551860115058,
+  "terrain_cov68": 0.7431914893617021,
+  "terrain_cov95": 0.9593617021276596,
+  "terrain_cov68_at_step": 0.35,
+  "crater_cov68": 0.6635013391770148,
+  "crater_cov95": 0.9259191624056489,
+  "crater_bias_frac": 0.0012874708163312931,
+  "mean_crater_time_over_terrain": 0.4891757539678043
+ },
+ {
+  "seed": 1,
+  "craters": 62590,
+  "sigma": 0.9,
+  "range_km": 2800,
+  "terrain_bias_log": 0.003220824794209737,
+  "terrain_rms_log": 0.13504642548590354,
+  "terrain_rms_log_at_step": 0.25427557737465867,
+  "terrain_cov68": 0.7472340425531915,
+  "terrain_cov95": 0.9631914893617022,
+  "terrain_cov68_at_step": 0.39,
+  "crater_cov68": 0.6657894736842105,
+  "crater_cov95": 0.9287280701754386,
+  "crater_bias_frac": 0.010878194563851418,
+  "mean_crater_time_over_terrain": 0.49215726619414574
+ }
+]

@@ -1,0 +1,28 @@
+{
+ "table_rows": 49,
+ "matched": 49,
+ "matched_linked": 25,
+ "craters_in_region": 6477,
+ "N1_cut": 0.000346,
+ "observed_younger": 49,
+ "expected_younger": 153.6125,
+ "expected_68": [
+  142.0,
+  166.0
+ ],
+ "flux_expectation": 100.67894802988077,
+ "inside_95_range": 0.4489795918367347,
+ "median_rank": 0.02,
+ "matched_rim_class": {
+  "3.0": 34,
+  "4.0": 12,
+  "2.0": 3
+ },
+ "conditional_rank_quartiles": [
+  0.25,
+  0.4166666666666667,
+  0.6891891891891891
+ ],
+ "P_young_listed": 0.05683673469387755,
+ "P_young_others": 0.02346671333022243
+}
