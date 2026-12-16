@@ -1,0 +1,407 @@
+{
+ "all_calls": {
+  "shown": 132,
+  "answered": 130,
+  "cannot_tell": 10,
+  "circles_wrong": 0,
+  "judged": {
+   "correct": 115,
+   "judged": 120,
+   "rate": 0.958,
+   "ci95": [
+    0.906,
+    0.982
+   ]
+  },
+  "sure": {
+   "correct": 109,
+   "judged": 113,
+   "rate": 0.965,
+   "ci95": [
+    0.913,
+    0.986
+   ]
+  },
+  "leaning": {
+   "correct": 6,
+   "judged": 7,
+   "rate": 0.857,
+   "ci95": [
+    0.487,
+    0.974
+   ]
+  },
+  "by_stratum": {
+   "arc+_1-2": {
+    "correct": 11,
+    "judged": 12,
+    "rate": 0.917,
+    "ci95": [
+     0.646,
+     0.985
+    ],
+    "edges_represented": 6613
+   },
+   "arc+_10-999": {
+    "correct": 12,
+    "judged": 12,
+    "rate": 1.0,
+    "ci95": [
+     0.757,
+     1.0
+    ],
+    "edges_represented": 1446
+   },
+   "arc+_2-3": {
+    "correct": 12,
+    "judged": 12,
+    "rate": 1.0,
+    "ci95": [
+     0.757,
+     1.0
+    ],
+    "edges_represented": 2057
+   },
+   "arc+_3-5": {
+    "correct": 12,
+    "judged": 12,
+    "rate": 1.0,
+    "ci95": [
+     0.757,
+     1.0
+    ],
+    "edges_represented": 1550
+   },
+   "arc+_5-10": {
+    "correct": 12,
+    "judged": 12,
+    "rate": 1.0,
+    "ci95": [
+     0.757,
+     1.0
+    ],
+    "edges_represented": 1327
+   },
+   "arc-_1-3": {
+    "correct": 4,
+    "judged": 6,
+    "rate": 0.667,
+    "ci95": [
+     0.3,
+     0.903
+    ],
+    "edges_represented": 1081
+   },
+   "arc-_10-999": {
+    "correct": 7,
+    "judged": 7,
+    "rate": 1.0,
+    "ci95": [
+     0.646,
+     1.0
+    ],
+    "edges_represented": 339
+   },
+   "arc-_3-10": {
+    "correct": 7,
+    "judged": 9,
+    "rate": 0.778,
+    "ci95": [
+     0.453,
+     0.937
+    ],
+    "edges_represented": 226
+   },
+   "containment+_1-999": {
+    "correct": 14,
+    "judged": 14,
+    "rate": 1.0,
+    "ci95": [
+     0.785,
+     1.0
+    ],
+    "edges_represented": 61969
+   },
+   "topo+arc+_3-999": {
+    "correct": 14,
+    "judged": 14,
+    "rate": 1.0,
+    "ci95": [
+     0.785,
+     1.0
+    ],
+    "edges_represented": 785
+   },
+   "topo+arc-_3-999": {
+    "correct": 10,
+    "judged": 10,
+    "rate": 1.0,
+    "ci95": [
+     0.722,
+     1.0
+    ],
+    "edges_represented": 211
+   }
+  },
+  "by_method": {
+   "arc": {
+    "correct": 77,
+    "judged": 82,
+    "rate": 0.939,
+    "ci95": [
+     0.865,
+     0.974
+    ]
+   },
+   "containment": {
+    "correct": 14,
+    "judged": 14,
+    "rate": 1.0,
+    "ci95": [
+     0.785,
+     1.0
+    ]
+   },
+   "topo+arc": {
+    "correct": 24,
+    "judged": 24,
+    "rate": 1.0,
+    "ci95": [
+     0.862,
+     1.0
+    ]
+   }
+  },
+  "graph_weighted": {
+   "rate": 0.988,
+   "ci95": [
+    0.85,
+    0.989
+   ]
+  },
+  "rim_overlap_weighted": {
+   "rate": 0.938,
+   "ci95": [
+    0.808,
+    0.961
+   ]
+  },
+  "repeats": {
+   "pairs": 12,
+   "same_call": 12
+  }
+ },
+ "excluding_flagged_circles": {
+  "shown": 132,
+  "answered": 130,
+  "cannot_tell": 10,
+  "circles_wrong": 32,
+  "judged": {
+   "correct": 92,
+   "judged": 93,
+   "rate": 0.989,
+   "ci95": [
+    0.942,
+    0.998
+   ]
+  },
+  "sure": {
+   "correct": 88,
+   "judged": 89,
+   "rate": 0.989,
+   "ci95": [
+    0.939,
+    0.998
+   ]
+  },
+  "leaning": {
+   "correct": 4,
+   "judged": 4,
+   "rate": 1.0,
+   "ci95": [
+    0.51,
+    1.0
+   ]
+  },
+  "by_stratum": {
+   "arc+_1-2": {
+    "correct": 5,
+    "judged": 5,
+    "rate": 1.0,
+    "ci95": [
+     0.566,
+     1.0
+    ],
+    "edges_represented": 6613
+   },
+   "arc+_10-999": {
+    "correct": 12,
+    "judged": 12,
+    "rate": 1.0,
+    "ci95": [
+     0.757,
+     1.0
+    ],
+    "edges_represented": 1446
+   },
+   "arc+_2-3": {
+    "correct": 10,
+    "judged": 10,
+    "rate": 1.0,
+    "ci95": [
+     0.722,
+     1.0
+    ],
+    "edges_represented": 2057
+   },
+   "arc+_3-5": {
+    "correct": 10,
+    "judged": 10,
+    "rate": 1.0,
+    "ci95": [
+     0.722,
+     1.0
+    ],
+    "edges_represented": 1550
+   },
+   "arc+_5-10": {
+    "correct": 11,
+    "judged": 11,
+    "rate": 1.0,
+    "ci95": [
+     0.741,
+     1.0
+    ],
+    "edges_represented": 1327
+   },
+   "arc-_1-3": {
+    "correct": 0,
+    "judged": 0,
+    "rate": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "edges_represented": 1081
+   },
+   "arc-_10-999": {
+    "correct": 6,
+    "judged": 6,
+    "rate": 1.0,
+    "ci95": [
+     0.61,
+     1.0
+    ],
+    "edges_represented": 339
+   },
+   "arc-_3-10": {
+    "correct": 5,
+    "judged": 6,
+    "rate": 0.833,
+    "ci95": [
+     0.436,
+     0.97
+    ],
+    "edges_represented": 226
+   },
+   "containment+_1-999": {
+    "correct": 11,
+    "judged": 11,
+    "rate": 1.0,
+    "ci95": [
+     0.741,
+     1.0
+    ],
+    "edges_represented": 61969
+   },
+   "topo+arc+_3-999": {
+    "correct": 12,
+    "judged": 12,
+    "rate": 1.0,
+    "ci95": [
+     0.757,
+     1.0
+    ],
+    "edges_represented": 785
+   },
+   "topo+arc-_3-999": {
+    "correct": 10,
+    "judged": 10,
+    "rate": 1.0,
+    "ci95": [
+     0.722,
+     1.0
+    ],
+    "edges_represented": 211
+   }
+  },
+  "by_method": {
+   "arc": {
+    "correct": 59,
+    "judged": 60,
+    "rate": 0.983,
+    "ci95": [
+     0.911,
+     0.997
+    ]
+   },
+   "containment": {
+    "correct": 11,
+    "judged": 11,
+    "rate": 1.0,
+    "ci95": [
+     0.741,
+     1.0
+    ]
+   },
+   "topo+arc": {
+    "correct": 22,
+    "judged": 22,
+    "rate": 1.0,
+    "ci95": [
+     0.851,
+     1.0
+    ]
+   }
+  },
+  "graph_weighted": {
+   "rate": 1.0,
+   "ci95": [
+    0.824,
+    0.995
+   ]
+  },
+  "rim_overlap_weighted": {
+   "rate": 0.997,
+   "ci95": [
+    0.798,
+    0.987
+   ]
+  },
+  "repeats": {
+   "pairs": 12,
+   "same_call": 12
+  }
+ },
+ "larger_crater_younger_smaller_below_10km": {
+  "correct": 11,
+  "judged": 15,
+  "no_call": 7,
+  "shown": 22,
+  "edges": 1310
+ },
+ "all_other_pairs": {
+  "correct": 104,
+  "judged": 105
+ },
+ "chain_depth_without_those_edges": {
+  "depth_ge2": [
+   6960,
+   6777
+  ],
+  "depth_ge3": [
+   269,
+   240
+  ]
+ }
+}

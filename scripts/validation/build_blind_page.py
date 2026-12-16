@@ -27,6 +27,7 @@ for pos, ((i, r), code) in enumerate(zip(order, codes)):
         Image.fromarray((np.clip((im - lo) / (hi - lo), 0, 1) * 255).astype(np.uint8)).save(f"{W}/page/img/{code}{view}.jpg", quality=82); it["km" + view] = round(2 * hw, 1)
         for tag, L in zip(("big", "small"), lab):
             k = e[tag]; x = ((n.lon[k] - float(q["clon"]) + 180) % 360 - 180) * np.cos(np.radians(float(q["clat"]))) * R; y = (n.lat[k] - float(q["clat"])) * R
+            x, y = x - .21, y - .17  # catalog centers sit 0.21 km east and 0.17 km north of the rims on CTX (outputs/mesa/SUMMARY.md)
             it[L + view] = [round(float((x / hw + 1) / 2), 4), round(float((1 - y / hw) / 2), 4), round(float(n.D_km[k] / 4 / hw), 4)]
     items.append({k: it[k] for k in ("id", "km", "A", "B", "kmz", "Az", "Bz") if k in it}); yl = lab[0] if e.younger == e.big else lab[1]
     key.append({"id": code, "position": pos, "repeat": r, "pair_id": e.pair_id, "graph_younger": yl, "stratum": e.stratum, "population": e.population, "method": e.method, "region": e.region, "D_small": n.D_km[e.small], "D_big": n.D_km[e.big]})
