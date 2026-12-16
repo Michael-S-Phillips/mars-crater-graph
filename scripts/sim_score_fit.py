@@ -27,6 +27,7 @@ small craters do not outweigh the other two constraints.
 outputs/mesa/mesa_depths.parquet, and --depth-bins splits the relative-depth term by
 diameter, so it can start below 5 km. --d0c sets the envelope min(0.2 D, A D^B) used for
 the data and the model. --score-weight 0 leaves the scores out of the total deviance.
+--lat with --area-n fits one |latitude| band, with the scores calibrated inside the band.
 """
 import argparse, json, os, sys, time
 import numpy as np
@@ -61,9 +62,11 @@ ap.add_argument("--depth-bins", default="5,362", help="comma list of diameter ed
 ap.add_argument("--depth-scale", default=None, help="comma list, one per depth bin: measured/true depth ratio; observed depths are divided by it")
 ap.add_argument("--d0c", default=None, help="A,B for the fresh envelope min(0.2 D, A D^B)")
 ap.add_argument("--score-weight", type=float, default=1.0)
+ap.add_argument("--lat", default=None, help="LO,HI: use only craters with LO <= |latitude| < HI (needs --area-n)")
+ap.add_argument("--area-n", type=float, default=6.827976e7, help="area of the Noachian units used, km^2")
 a = ap.parse_args()
 
-AREA_N = 6.827976e7
+AREA_N = a.area_n
 BINS = np.array([1, 2, 4, 8, 16, 32, 64, 128, 256, 362.0001])
 QB = np.array([0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 10])
 SB = np.linspace(0, 1.0, 11); SB[-1] = 1.0001
@@ -95,6 +98,10 @@ if a.depths:
 if a.depth_scale:
     f_ = np.array([float(v) for v in a.depth_scale.split(",")])
     deps["depth_km"] /= f_[np.clip(np.searchsorted(DB, deps.D_km, side="right") - 1, 0, len(f_) - 1)]
+if a.lat:
+    lo_, hi_ = (float(v) for v in a.lat.split(","))
+    nodes = nodes[(nodes.lat.abs() >= lo_) & (nodes.lat.abs() < hi_)]
+    deps = deps[deps.node.isin(nodes.node)]
 deps["q"] = deps.depth_km / d0_of(deps.D_km)
 sc = pd.read_csv(a.scores)
 isN = nodes.unit_period == "N"

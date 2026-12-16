@@ -1,0 +1,418 @@
+{
+ "all 3-5 km 0-30": {
+  "n": 12226,
+  "depth_m": 327,
+  "rim_m": 62,
+  "depth_lost_m": 0,
+  "rim_lost_m": 0,
+  "depth_ratio": 1.0,
+  "rim_ratio": 1.0,
+  "rim_minus_depth_ratio_ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "all 3-5 km 30-40": {
+  "n": 3153,
+  "depth_m": 246,
+  "rim_m": 54,
+  "depth_lost_m": 81,
+  "rim_lost_m": 8,
+  "depth_ratio": 0.75,
+  "rim_ratio": 0.87,
+  "rim_minus_depth_ratio_ci95": [
+   0.09,
+   0.15
+  ]
+ },
+ "all 3-5 km 40-50": {
+  "n": 2331,
+  "depth_m": 135,
+  "rim_m": 44,
+  "depth_lost_m": 192,
+  "rim_lost_m": 19,
+  "depth_ratio": 0.41,
+  "rim_ratio": 0.7,
+  "rim_minus_depth_ratio_ci95": [
+   0.26,
+   0.31
+  ]
+ },
+ "all 3-5 km 50-90": {
+  "n": 3589,
+  "depth_m": 80,
+  "rim_m": 24,
+  "depth_lost_m": 247,
+  "rim_lost_m": 38,
+  "depth_ratio": 0.24,
+  "rim_ratio": 0.39,
+  "rim_minus_depth_ratio_ci95": [
+   0.13,
+   0.17
+  ]
+ },
+ "all 5-10 km 0-30": {
+  "n": 9802,
+  "depth_m": 409,
+  "rim_m": 66,
+  "depth_lost_m": 0,
+  "rim_lost_m": 0,
+  "depth_ratio": 1.0,
+  "rim_ratio": 1.0,
+  "rim_minus_depth_ratio_ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "all 5-10 km 30-40": {
+  "n": 2636,
+  "depth_m": 299,
+  "rim_m": 61,
+  "depth_lost_m": 110,
+  "rim_lost_m": 5,
+  "depth_ratio": 0.73,
+  "rim_ratio": 0.92,
+  "rim_minus_depth_ratio_ci95": [
+   0.13,
+   0.25
+  ]
+ },
+ "all 5-10 km 40-50": {
+  "n": 1903,
+  "depth_m": 201,
+  "rim_m": 58,
+  "depth_lost_m": 208,
+  "rim_lost_m": 9,
+  "depth_ratio": 0.49,
+  "rim_ratio": 0.87,
+  "rim_minus_depth_ratio_ci95": [
+   0.32,
+   0.44
+  ]
+ },
+ "all 5-10 km 50-90": {
+  "n": 2816,
+  "depth_m": 163,
+  "rim_m": 40,
+  "depth_lost_m": 246,
+  "rim_lost_m": 26,
+  "depth_ratio": 0.4,
+  "rim_ratio": 0.61,
+  "rim_minus_depth_ratio_ci95": [
+   0.17,
+   0.26
+  ]
+ },
+ "all 10-20 km 0-30": {
+  "n": 5968,
+  "depth_m": 462,
+  "rim_m": 75,
+  "depth_lost_m": 0,
+  "rim_lost_m": 0,
+  "depth_ratio": 1.0,
+  "rim_ratio": 1.0,
+  "rim_minus_depth_ratio_ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "all 10-20 km 30-40": {
+  "n": 1696,
+  "depth_m": 395,
+  "rim_m": 66,
+  "depth_lost_m": 67,
+  "rim_lost_m": 9,
+  "depth_ratio": 0.86,
+  "rim_ratio": 0.88,
+  "rim_minus_depth_ratio_ci95": [
+   -0.06,
+   0.13
+  ]
+ },
+ "all 10-20 km 40-50": {
+  "n": 1305,
+  "depth_m": 355,
+  "rim_m": 69,
+  "depth_lost_m": 107,
+  "rim_lost_m": 5,
+  "depth_ratio": 0.77,
+  "rim_ratio": 0.93,
+  "rim_minus_depth_ratio_ci95": [
+   0.07,
+   0.23
+  ]
+ },
+ "all 10-20 km 50-90": {
+  "n": 1866,
+  "depth_m": 343,
+  "rim_m": 54,
+  "depth_lost_m": 119,
+  "rim_lost_m": 20,
+  "depth_ratio": 0.74,
+  "rim_ratio": 0.73,
+  "rim_minus_depth_ratio_ci95": [
+   -0.07,
+   0.05
+  ]
+ },
+ "all 20-50 km 0-30": {
+  "n": 3796,
+  "depth_m": 738,
+  "rim_m": 127,
+  "depth_lost_m": 0,
+  "rim_lost_m": 0,
+  "depth_ratio": 1.0,
+  "rim_ratio": 1.0,
+  "rim_minus_depth_ratio_ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "all 20-50 km 30-40": {
+  "n": 1141,
+  "depth_m": 722,
+  "rim_m": 116,
+  "depth_lost_m": 17,
+  "rim_lost_m": 11,
+  "depth_ratio": 0.98,
+  "rim_ratio": 0.92,
+  "rim_minus_depth_ratio_ci95": [
+   -0.14,
+   0.02
+  ]
+ },
+ "all 20-50 km 40-50": {
+  "n": 890,
+  "depth_m": 640,
+  "rim_m": 114,
+  "depth_lost_m": 98,
+  "rim_lost_m": 13,
+  "depth_ratio": 0.87,
+  "rim_ratio": 0.9,
+  "rim_minus_depth_ratio_ci95": [
+   -0.06,
+   0.13
+  ]
+ },
+ "all 20-50 km 50-90": {
+  "n": 1395,
+  "depth_m": 686,
+  "rim_m": 102,
+  "depth_lost_m": 53,
+  "rim_lost_m": 25,
+  "depth_ratio": 0.93,
+  "rim_ratio": 0.81,
+  "rim_minus_depth_ratio_ci95": [
+   -0.2,
+   -0.06
+  ]
+ },
+ "rim class 3-4 3-5 km 0-30": {
+  "n": 6294,
+  "depth_m": 465,
+  "rim_m": 86,
+  "depth_lost_m": 0,
+  "rim_lost_m": 0,
+  "depth_ratio": 1.0,
+  "rim_ratio": 1.0,
+  "rim_minus_depth_ratio_ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "rim class 3-4 3-5 km 30-40": {
+  "n": 1326,
+  "depth_m": 352,
+  "rim_m": 81,
+  "depth_lost_m": 113,
+  "rim_lost_m": 5,
+  "depth_ratio": 0.76,
+  "rim_ratio": 0.94,
+  "rim_minus_depth_ratio_ci95": [
+   0.15,
+   0.21
+  ]
+ },
+ "rim class 3-4 3-5 km 40-50": {
+  "n": 749,
+  "depth_m": 192,
+  "rim_m": 68,
+  "depth_lost_m": 273,
+  "rim_lost_m": 19,
+  "depth_ratio": 0.41,
+  "rim_ratio": 0.78,
+  "rim_minus_depth_ratio_ci95": [
+   0.33,
+   0.41
+  ]
+ },
+ "rim class 3-4 3-5 km 50-90": {
+  "n": 1132,
+  "depth_m": 93,
+  "rim_m": 41,
+  "depth_lost_m": 372,
+  "rim_lost_m": 45,
+  "depth_ratio": 0.2,
+  "rim_ratio": 0.48,
+  "rim_minus_depth_ratio_ci95": [
+   0.26,
+   0.3
+  ]
+ },
+ "rim class 3-4 5-10 km 0-30": {
+  "n": 4061,
+  "depth_m": 745,
+  "rim_m": 129,
+  "depth_lost_m": 0,
+  "rim_lost_m": 0,
+  "depth_ratio": 1.0,
+  "rim_ratio": 1.0,
+  "rim_minus_depth_ratio_ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "rim class 3-4 5-10 km 30-40": {
+  "n": 897,
+  "depth_m": 523,
+  "rim_m": 122,
+  "depth_lost_m": 223,
+  "rim_lost_m": 7,
+  "depth_ratio": 0.7,
+  "rim_ratio": 0.95,
+  "rim_minus_depth_ratio_ci95": [
+   0.2,
+   0.28
+  ]
+ },
+ "rim class 3-4 5-10 km 40-50": {
+  "n": 551,
+  "depth_m": 308,
+  "rim_m": 109,
+  "depth_lost_m": 437,
+  "rim_lost_m": 20,
+  "depth_ratio": 0.41,
+  "rim_ratio": 0.84,
+  "rim_minus_depth_ratio_ci95": [
+   0.39,
+   0.48
+  ]
+ },
+ "rim class 3-4 5-10 km 50-90": {
+  "n": 1031,
+  "depth_m": 229,
+  "rim_m": 80,
+  "depth_lost_m": 516,
+  "rim_lost_m": 49,
+  "depth_ratio": 0.31,
+  "rim_ratio": 0.62,
+  "rim_minus_depth_ratio_ci95": [
+   0.27,
+   0.34
+  ]
+ },
+ "rim class 3-4 10-20 km 0-30": {
+  "n": 1459,
+  "depth_m": 1100,
+  "rim_m": 203,
+  "depth_lost_m": 0,
+  "rim_lost_m": 0,
+  "depth_ratio": 1.0,
+  "rim_ratio": 1.0,
+  "rim_minus_depth_ratio_ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "rim class 3-4 10-20 km 30-40": {
+  "n": 316,
+  "depth_m": 920,
+  "rim_m": 202,
+  "depth_lost_m": 180,
+  "rim_lost_m": 1,
+  "depth_ratio": 0.84,
+  "rim_ratio": 1.0,
+  "rim_minus_depth_ratio_ci95": [
+   0.1,
+   0.22
+  ]
+ },
+ "rim class 3-4 10-20 km 40-50": {
+  "n": 219,
+  "depth_m": 682,
+  "rim_m": 201,
+  "depth_lost_m": 418,
+  "rim_lost_m": 2,
+  "depth_ratio": 0.62,
+  "rim_ratio": 0.99,
+  "rim_minus_depth_ratio_ci95": [
+   0.25,
+   0.45
+  ]
+ },
+ "rim class 3-4 10-20 km 50-90": {
+  "n": 447,
+  "depth_m": 610,
+  "rim_m": 147,
+  "depth_lost_m": 489,
+  "rim_lost_m": 56,
+  "depth_ratio": 0.56,
+  "rim_ratio": 0.72,
+  "rim_minus_depth_ratio_ci95": [
+   0.13,
+   0.22
+  ]
+ },
+ "rim class 3-4 20-50 km 0-30": {
+  "n": 510,
+  "depth_m": 1588,
+  "rim_m": 309,
+  "depth_lost_m": 0,
+  "rim_lost_m": 0,
+  "depth_ratio": 1.0,
+  "rim_ratio": 1.0,
+  "rim_minus_depth_ratio_ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "rim class 3-4 20-50 km 30-40": {
+  "n": 97,
+  "depth_m": 1520,
+  "rim_m": 312,
+  "depth_lost_m": 68,
+  "rim_lost_m": -3,
+  "depth_ratio": 0.96,
+  "rim_ratio": 1.01,
+  "rim_minus_depth_ratio_ci95": [
+   -0.05,
+   0.2
+  ]
+ },
+ "rim class 3-4 20-50 km 40-50": {
+  "n": 76,
+  "depth_m": 1515,
+  "rim_m": 300,
+  "depth_lost_m": 73,
+  "rim_lost_m": 9,
+  "depth_ratio": 0.95,
+  "rim_ratio": 0.97,
+  "rim_minus_depth_ratio_ci95": [
+   -0.05,
+   0.11
+  ]
+ },
+ "rim class 3-4 20-50 km 50-90": {
+  "n": 170,
+  "depth_m": 1278,
+  "rim_m": 263,
+  "depth_lost_m": 310,
+  "rim_lost_m": 45,
+  "depth_ratio": 0.8,
+  "rim_ratio": 0.85,
+  "rim_minus_depth_ratio_ci95": [
+   -0.04,
+   0.14
+  ]
+ }
+}

@@ -43,6 +43,7 @@ These are separate from the published results. They write only to `outputs/mesa/
 - MESA rims sit 0.21 km west and 0.17 km south of the catalog centers. `scripts/mesa/run_evidence_mesa.py` applies this offset by default (`--centers offset`).
 - Order for the MESA rerun: `run_evidence_mesa.py` → `build_graph.py` and `validate.py` with `--out outputs/mesa` → `measure_depths.py` → `fresh_envelope.py`, `compare_graph.py`, `compare_crosscut.py`, `make_mesa_figures.py`. The evidence step saves its progress in `work/mesa/run/` and resumes if stopped; delete the `e1_*parts` folders there after changing the test.
 - The project is split into two papers: the graph, its validation, ages, and chain depth (paper 1), and crater degradation (paper 2). `scripts/paper2/` and `figures/paper2/` hold figures that differ between the two. Paper 1's 30% rim-loss chain depths are in `outputs/paper_split/`.
+- Crater depth and the late degradation rate depend on latitude (`outputs/latitude/SUMMARY.md`). Fit degradation in latitude bands with `sim_score_fit.py --lat LO,HI --area-n AREA`; a fit to all latitudes mixes different rates.
 - `scripts/validation/` builds and scores a blind image check for human raters. Its answer key is `work/blind/KEY_do_not_open.csv`; do not show it, or per-pair graph answers, to anyone who may rate.
 - `sim_score_fit.py` and `kite_crosscut_test.py` take `--depths` and `--d0c` for other depth tables and fresh-depth envelopes. Their defaults reproduce the published results.
 
