@@ -22,6 +22,11 @@ holds D at 5 km for smaller craters (no extrapolation of the size trend).
 
 The score deviance is scaled to the sample size of the depth term, so that the 214,000
 small craters do not outweigh the other two constraints.
+
+--depths replaces the MOLA depths with another table (node, depth_km), such as
+outputs/mesa/mesa_depths.parquet, and --depth-bins splits the relative-depth term by
+diameter, so it can start below 5 km. --d0c sets the envelope min(0.2 D, A D^B) used for
+the data and the model. --score-weight 0 leaves the scores out of the total deviance.
 """
 import argparse, json, os, sys, time
 import numpy as np
@@ -51,6 +56,11 @@ ap.add_argument("--kl", default="0.3,3,10,30,100", help="comma list of kappa_lat
 ap.add_argument("--ei", default="0,0.01,0.02,0.03,0.05", help="comma list of late infill rates, m/Myr")
 ap.add_argument("--grid-sims", type=int, default=1)
 ap.add_argument("--tag", default="score")
+ap.add_argument("--depths", default=None, help="parquet with node and depth_km, in place of crater_depths_matched.parquet")
+ap.add_argument("--depth-bins", default="5,362", help="comma list of diameter edges (km) for the relative-depth term")
+ap.add_argument("--depth-scale", default=None, help="comma list, one per depth bin: measured/true depth ratio; observed depths are divided by it")
+ap.add_argument("--d0c", default=None, help="A,B for the fresh envelope min(0.2 D, A D^B)")
+ap.add_argument("--score-weight", type=float, default=1.0)
 a = ap.parse_args()
 
 AREA_N = 6.827976e7
@@ -63,7 +73,14 @@ TB = TBS[0] * 1000.0
 FRESH = a.fresh_median if a.fresh_median is not None else (0.85 if a.d0 == "env" else 1.0)
 
 
+DB = [float(v) for v in a.depth_bins.split(",")]
+DBINS = list(zip(DB[:-1], DB[1:]))
+
+
 def d0_of(D):
+    if a.d0c:
+        A_, B_ = (float(v) for v in a.d0c.split(","))
+        return np.minimum(0.2 * D, A_ * D ** B_)
     if a.d0 == "tornabene":
         return np.minimum(0.2 * D, 0.357 * D ** 0.52)
     return np.minimum(0.2 * D, 0.28 * D ** 0.51)
@@ -72,13 +89,20 @@ def d0_of(D):
 # ---------------- observations (Noachian units) ----------------
 nodes = pd.read_csv(os.path.join(a.out, "nodes.csv.gz"), low_memory=False)
 deps = pd.read_parquet(os.path.join(a.out, "crater_depths_matched.parquet"))
+if a.depths:
+    deps = pd.read_parquet(a.depths)[["node", "depth_km"]].dropna().merge(nodes[["node", "CRATER_ID", "D_km", "unit_period"]], on="node")
+    deps = deps[deps.D_km >= DB[0]]
+if a.depth_scale:
+    f_ = np.array([float(v) for v in a.depth_scale.split(",")])
+    deps["depth_km"] /= f_[np.clip(np.searchsorted(DB, deps.D_km, side="right") - 1, 0, len(f_) - 1)]
 deps["q"] = deps.depth_km / d0_of(deps.D_km)
 sc = pd.read_csv(a.scores)
 isN = nodes.unit_period == "N"
 Dn = nodes.D_km[isN & (nodes.D_km <= 362)].to_numpy()
-qn = deps.q[(deps.unit_period == "N") & (deps.D_km >= 5) & (deps.D_km <= 362)].to_numpy()
+dn_ = deps[deps.unit_period == "N"]
+qhists = [np.histogram(np.clip(dn_.q[(dn_.D_km >= lo) & ((dn_.D_km < hi) | (hi == DB[-1]) & (dn_.D_km <= hi))], 0, 9.99), QB)[0].astype(float) for lo, hi in DBINS]
 obs = {"sfd": np.histogram(Dn, BINS)[0].astype(float), "N16": float((Dn >= 16).sum()),
-       "qhist": np.histogram(np.clip(qn, 0, 9.99), QB)[0].astype(float)}
+       "qhist": np.sum(qhists, axis=0), "qhists": qhists}
 m = nodes[isN][["CRATER_ID", "D_km"]].merge(sc[["crater_id", "deg_rim_score"]], left_on="CRATER_ID", right_on="crater_id")
 obs["shist"] = [np.histogram(m.deg_rim_score[(m.D_km >= lo) & (m.D_km < hi)], SB)[0].astype(float) for lo, hi in SMALL]
 
@@ -204,7 +228,7 @@ def match_ns(s, ke, kl, ei):
 
 
 def evaluate(ke, kl, ei, use):
-    sfd = np.zeros(len(BINS) - 1); qh = np.zeros(len(QB) - 1)
+    sfd = np.zeros(len(BINS) - 1); qh = [np.zeros(len(QB) - 1) for _ in DBINS]
     sh = [np.zeros(10) for _ in SMALL]; nsd = {}; n12_raw = 0.0; xc = []; xh = []
     for s in use:
         ns = match_ns(s, ke, kl, ei); nsd[s["name"]] = ns
@@ -212,8 +236,9 @@ def evaluate(ke, kl, ei, use):
         al_raw, _ = state(s, ns, ke, kl, ei, thin=False)
         n12_raw += ((s["D"] < 2) & al_raw).sum() * AREA_N / s["area"]
         sfd += np.histogram(s["D"][al], BINS)[0] * AREA_N / s["area"]
-        sel = al & (s["D"] >= 5)
-        qh += np.histogram(np.clip(cur[sel] / s["d0env"][sel], 0, 9.99), QB)[0]
+        for b, (lo, hi) in enumerate(DBINS):
+            sel = al & (s["D"] >= lo) & ((s["D"] < hi) | (hi == DB[-1]))
+            qh[b] += np.histogram(np.clip(cur[sel] / s["d0env"][sel], 0, 9.99), QB)[0]
         for b, (lo, hi) in enumerate(SMALL):
             ss = al & (s["D"] >= lo) & (s["D"] < hi)
             sh[b] += score_hist(cur[ss] / s["d0env"][ss], s["D"][ss]) * ss.sum()
@@ -228,9 +253,12 @@ def evaluate(ke, kl, ei, use):
     fb = BINS[:-1] >= 2
     nq = obs["qhist"].sum()
     dev_s = [multinom_dev(o, p) * nq / o.sum() for o, p in zip(obs["shist"], sh)]
-    return {"dev_sfd": poisson_dev(obs["sfd"][fb], sfd[fb]), "dev_q": multinom_dev(obs["qhist"], qh),
+    dev_qb = [multinom_dev(o, h) for o, h in zip(obs["qhists"], qh)]
+    qt = np.sum(qh, axis=0)
+    return {"dev_sfd": poisson_dev(obs["sfd"][fb], sfd[fb]), "dev_q": float(np.sum(dev_qb)), "dev_q_bins": dev_qb,
+            "qfrac_bins": [(h / h.sum()).tolist() for h in qh],
             "dev_score": float(np.sum(dev_s)), "dev_score_bins": dev_s,
-            "sfd": sfd.tolist(), "qfrac": (qh / qh.sum()).tolist(),
+            "sfd": sfd.tolist(), "qfrac": (qt / qt.sum()).tolist(),
             "sfrac": [(h / h.sum()).tolist() for h in sh], "n12_unthinned": float(n12_raw), "ns": nsd,
             "xcut_frac": float(np.mean(xc)), "xcut_frac_hm": float(np.nanmean(xh))}
 
@@ -279,12 +307,13 @@ for tb, EEI in [(t_, e_) for t_ in TBS for e_ in [float(v) for v in a.ee.split("
             row = {"tb": tb, "eps_early_infill": EEI, "kappa_early": ke, "kappa_late": kl, "eps_infill": ei,
                    "xcut_frac": r["xcut_frac"], "xcut_frac_hm": r["xcut_frac_hm"],
                    **{k: r[k] for k in ("dev_sfd", "dev_q", "dev_score", "n12_unthinned")},
+                   **({f"dev_q_{lo:g}_{hi:g}": v for (lo, hi), v in zip(DBINS, r["dev_q_bins"])} if len(DBINS) > 1 else {}),
                    **{f"dev_score_{lo}_{hi}": v for (lo, hi), v in zip(SMALL, r["dev_score_bins"])}}
             grid.append(row)
             print(f"tb {tb:.2f} ke {ke:9.0f} kl {kl:6.1f} ei {ei:5.3f}  xcut {r['xcut_frac']:.2f}/{r['xcut_frac_hm']:.2f}  sfd {r['dev_sfd']:8.0f}  q {r['dev_q']:7.0f}  "
                   f"score {r['dev_score']:7.0f}  n12 {r['n12_unthinned']:8.0f}  {time.time() - t0:.0f}s", flush=True)
 Gd = pd.DataFrame(grid)
-Gd["dev"] = Gd.dev_sfd + Gd.dev_q + Gd.dev_score
+Gd["dev"] = Gd.dev_sfd + Gd.dev_q + a.score_weight * Gd.dev_score
 Gd["dev_noscore"] = Gd.dev_sfd + Gd.dev_q
 b = Gd.loc[Gd.dev.idxmin()]
 b0 = Gd.loc[Gd.dev_noscore.idxmin()]
@@ -304,6 +333,7 @@ out = {"graph": gfit, "calib": a.calib, "beta_lnD": float(B_D), "thin12": a.thin
        "options": {"early": a.early, "d0": a.d0, "fresh_median": FRESH, "ejfill": a.ejfill, "ramp_Ga": a.ramp},
        "fit": fit, "fit_without_scores": fit0,
        "obs": {"sfd": obs["sfd"].tolist(), "qhist": obs["qhist"].tolist(),
+               "qhists": [h.tolist() for h in obs["qhists"]], "depth_bins": DB,
                "shist": [h.tolist() for h in obs["shist"]]},
        "bins_km": BINS.tolist(), "q_bins": QB.tolist(), "score_bins": SB.tolist(), "small_bins": SMALL}
 json.dump(out, open(os.path.join(a.out, f"sim_score_fit_{a.tag}.json"), "w"), indent=1, default=float)
