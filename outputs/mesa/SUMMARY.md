@@ -87,7 +87,7 @@ Share of Noachian rim-overlap pairs in which the younger crater is relatively de
 - Rim-arc edges are the independent test, because topography edges use the same elevations as the depths.
 - **The drop from 83% to 79% comes from the measuring method, not from MESA.** On the same 1,928 pairs ≥10 km, Robbins' MOLA depths give 82.8%, my method on MOLA gives 78.6%, and my method on MESA gives 79.7% (`crosscut_by_depth_source.json`). Section 5 tests which is closer to the truth.
 - The rate is the same in pairs where the younger crater leaves most of the older floor intact (79% of 1,395 pairs ≥10 km).
-- The degradation model gives 57–60% at its best fits, so it still underpredicts this fraction.
+- The degradation model gives 57–59% at its best fits, so it still underpredicts this fraction.
 
 ## 5. Which depth method is closer to the truth
 
