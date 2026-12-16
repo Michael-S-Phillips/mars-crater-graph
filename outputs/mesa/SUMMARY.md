@@ -8,7 +8,7 @@ Numbers first; suggested text is at the end. I did not have the paper text, so c
 - **MESA does not orient many of the undecided overlaps.** 124 of the 10,510 get a vote, all from topography alone, so none enter the default graph.
 - **κ_late stays at 70–100 m²/Myr** in all 12 fits that include the degradation scores. The earlier ≤10 m²/Myr from MOLA depths alone depends on the fresh-depth envelope, and neither MOLA nor MESA supports it once the envelope is refit.
 - **Fresh craters are deeper than the model assumes.** The 90th-percentile envelope is 0.354 D^0.518 on MESA, 27–30% above 0.28 D^0.51 for craters ≥5 km.
-- **The crosscut result holds to 3 km at a lower rate:** the younger crater is relatively deeper in 75% of 5,060 Noachian pairs ≥3 km and 79% of 2,190 pairs ≥10 km (83% before).
+- **The crosscut result holds to 3 km at a lower rate:** the younger crater is relatively deeper in 75% of 5,060 Noachian pairs ≥3 km and 79% of 2,190 pairs ≥10 km (83% before). The best-tested measurement gives 80%, or about 77% after correcting its known bias (Section 5).
 
 ## 1. Rim-continuity test and graph
 
@@ -85,9 +85,46 @@ Share of Noachian rim-overlap pairs in which the younger crater is relatively de
 | ≥10 km, published | 83% of 1,991 | 80% | 77% |
 
 - Rim-arc edges are the independent test, because topography edges use the same elevations as the depths.
-- **The drop from 83% to 79% comes from the measuring method, not from MESA.** On the same 1,928 pairs ≥10 km, Robbins' MOLA depths give 82.8%, my method on MOLA gives 78.6%, and my method on MESA gives 79.7% (`crosscut_by_depth_source.json`). I have not established which method is closer to the truth.
+- **The drop from 83% to 79% comes from the measuring method, not from MESA.** On the same 1,928 pairs ≥10 km, Robbins' MOLA depths give 82.8%, my method on MOLA gives 78.6%, and my method on MESA gives 79.7% (`crosscut_by_depth_source.json`). Section 5 tests which is closer to the truth.
 - The rate is the same in pairs where the younger crater leaves most of the older floor intact (79% of 1,395 pairs ≥10 km).
 - The degradation model gives 57–60% at its best fits, so it still underpredicts this fraction.
+
+## 5. Which depth method is closer to the truth
+
+**About 80% for pairs ≥10 km, and about 77% after a bias correction. The 83% is probably 3 points or more too high.** Rim-arc edges alone give 76%, or about 73% corrected.
+
+The two original methods use similar definitions. Robbins and Hynek (2012) traced the rim and the lowest parts of the floor by hand on MOLA and took the difference of the means. Mine takes the median rim crest minus the 5th percentile of the inner floor. Four tests (`depth_method.json`):
+
+1. **Known truth.** I stamped an idealized younger crater onto 4,000 isolated real craters, using the geometry of real pairs, and measured both craters.
+
+| Measurement (MOLA, both ≥10 km) | True share | Measured share | Error |
+| --- | --- | --- | --- |
+| Original: 5th-percentile floor | 66.1% | 75.5% | +9 points |
+| Median floor | 69.2% | 75.6% | +6 points |
+| Median floor, partner masked | 69.2% | 72.0% | +3 points |
+
+   Overlap makes the younger crater look too deep, because part of its rim sits on the older crater's rim or wall. "Masked" leaves out the smaller crater when the larger is measured, and the larger crater's rim when the smaller is measured. The rule uses size only, never the known order.
+
+2. **Real pairs.** On the same 1,388 pairs ≥10 km:
+
+| Depths | All pairs | Rim-arc edges only (954) |
+| --- | --- | --- |
+| Robbins | 83.1% | 80.4% |
+| Original method, MOLA | 81.0% | 78.3% |
+| Median floor, masked, MOLA | 80.0% [78, 82] | 76.1% |
+| Median floor, masked, MESA | 80.3% [78, 82] | 76.0% |
+
+   - Robbins is 3.1 points above the masked method [1.3, 4.8]. The two disagree on the order for 165 pairs.
+   - Masking lowers the median-floor rate by 5.0 points here and by about 4 points in the synthetic test, so the test captures this effect.
+   - The original method comes close to the masked rate only because its errors partly cancel.
+
+3. **Robbins depths by role.** Relative to the masked method, Robbins' depths of older craters are 2–5% shallower than his depths of isolated craters of the same class. His depths of younger craters show no such difference. This raises the rate. It would be expected if his rim trace includes the part of the older rim that the younger crater lowered, but I did not check his traces.
+
+4. **HiRISE and degradation scores.** At 3–5.5 km, Robbins' depths (25 craters) and my method on MOLA (29) are both a median of 0.72 of the HiRISE depth, so MOLA's resolution limits both. MESA is 0.90. These tests do not separate the methods.
+
+**Limits.** Robbins' hand tracing cannot be run on the synthetic craters, so test 1 covers only the automated versions. The size of the bias depends on the assumed mix of depths and on an idealized crater shape, so the 3-point correction is approximate. Masking removes about 30% of pairs; Robbins' rate is the same with them (83.3%) and without them (83.1%). The masked method was chosen after seeing the results of test 1.
+
+**What would settle it:** blind tracing of rims and floors by a person for the 165 pairs on which the two methods disagree.
 
 ## Suggested text
 
@@ -97,11 +134,11 @@ Share of Noachian rim-overlap pairs in which the younger crater is relatively de
 
 **Degradation model.** "Depths of craters ≥5 km do not constrain κ_late. With the fresh-depth envelope of 0.28 D^0.51, MOLA depths prefer values ≤10 m²/Myr; with an envelope refit to class 4 craters, the same depths prefer higher values. MESA depths of 3–5 km craters are best fit at 50–100 m²/Myr. All 12 fits that include the degradation scores give 70–100 m²/Myr, within the range of 20–200 m²/Myr across the earlier variants."
 
-**Crosscut test.** "On MESA depths, the younger crater is relatively deeper in 79% of 2,190 Noachian pairs ≥10 km and 75% of 5,060 pairs ≥3 km (77% and 72% for pairs ordered by the rim-arc test alone)." If the 83% stays in the paper, add that it uses Robbins' MOLA depths.
+**Crosscut test.** "For 1,388 Noachian pairs ≥10 km, the younger crater is relatively deeper in 80% (95% interval 78–82%) when each crater is measured with its overlapping partner masked, on both MOLA and MESA, and in 83% with the depths of Robbins and Hynek (2012). For pairs ordered by the rim-arc test alone, the rates are 76% and 80%. Synthetic overlaps show that the masked measurement overestimates the rate by about 3 percentage points."
 
-**Abstract.** No result reverses. Change it only if it quotes the 83% (add "for craters ≥10 km", or use the 75% for ≥3 km) or ≤10 m²/Myr (remove). One optional sentence: "Repeating the topographic test on an 18 m global DEM changes 25 of 77,661 edges."
+**Abstract.** No result reverses. Change it only if it quotes the 83% (use "about 80% for craters ≥10 km") or ≤10 m²/Myr (remove). One optional sentence: "Repeating the topographic test on an 18 m global DEM changes 25 of 77,661 edges."
 
-Citation key: `mitchellMESAMarsElevation2026`.
+Citation keys: `mitchellMESAMarsElevation2026`, `robbinsNewGlobalDatabase2012`.
 
 ## Not done
 
@@ -113,6 +150,7 @@ Citation key: `mitchellMESAMarsElevation2026`.
 - **Graph and validation:** `edges.csv`, `nodes.csv.gz`, `pairs_evidence.parquet`, `unresolved_overlaps.csv`, `mars_crater_strat_graph.graphml.gz`, `summary.json`, `validation.json`, `compare_graph.json`
 - **Depths:** `mesa_depths.parquet`, `mola_mesa_depths.parquet`, `hirise_depths.csv`, `fresh_envelope.json`
 - **Fits and crosscut:** `sim_score_fit_*.json`, `crosscut_mesa.json`, `crosscut_mesa_3_10km.json`, `crosscut_mesa_graph.json`, `crosscut_by_depth_source.json`
+- **Depth-method tests:** `depth_method.json`, `depth_method_pairs.parquet`, `depth_method_synthetic.parquet`, `depth_method_hirise.csv`
 - **Scripts:** `scripts/mesa/`
 
 ## Rerunning the degradation fits

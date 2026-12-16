@@ -1,0 +1,1452 @@
+{
+ "ratio_to_robbins": {
+  "isolated, mola": {
+   "class 1": {
+    "n": 6969,
+    "median": 1.031,
+    "ci95": [
+     1.027,
+     1.034
+    ]
+   },
+   "class 2": {
+    "n": 4328,
+    "median": 1.038,
+    "ci95": [
+     1.034,
+     1.041
+    ]
+   },
+   "class 3": {
+    "n": 5056,
+    "median": 1.023,
+    "ci95": [
+     1.021,
+     1.026
+    ]
+   },
+   "class 4": {
+    "n": 1642,
+    "median": 1.002,
+    "ci95": [
+     0.998,
+     1.006
+    ]
+   }
+  },
+  "older, mola plain": {
+   "class 1": {
+    "n": 2458,
+    "median": 1.123,
+    "ci95": [
+     1.115,
+     1.133
+    ]
+   },
+   "class 2": {
+    "n": 1451,
+    "median": 1.094,
+    "ci95": [
+     1.085,
+     1.101
+    ]
+   },
+   "class 3": {
+    "n": 240,
+    "median": 1.061,
+    "ci95": [
+     1.051,
+     1.072
+    ]
+   },
+   "class 4": {
+    "n": 8,
+    "median": 1.088,
+    "ci95": [
+     0.941,
+     1.127
+    ]
+   }
+  },
+  "older, mola masked": {
+   "class 1": {
+    "n": 2406,
+    "median": 1.105,
+    "ci95": [
+     1.095,
+     1.115
+    ]
+   },
+   "class 2": {
+    "n": 1424,
+    "median": 1.084,
+    "ci95": [
+     1.078,
+     1.091
+    ]
+   },
+   "class 3": {
+    "n": 239,
+    "median": 1.061,
+    "ci95": [
+     1.052,
+     1.069
+    ]
+   },
+   "class 4": {
+    "n": 8,
+    "median": 1.104,
+    "ci95": [
+     0.934,
+     1.146
+    ]
+   }
+  },
+  "younger, mola plain": {
+   "class 1": {
+    "n": 779,
+    "median": 1.051,
+    "ci95": [
+     1.042,
+     1.067
+    ]
+   },
+   "class 2": {
+    "n": 1397,
+    "median": 1.052,
+    "ci95": [
+     1.044,
+     1.058
+    ]
+   },
+   "class 3": {
+    "n": 1449,
+    "median": 1.027,
+    "ci95": [
+     1.021,
+     1.033
+    ]
+   },
+   "class 4": {
+    "n": 391,
+    "median": 0.998,
+    "ci95": [
+     0.988,
+     1.007
+    ]
+   }
+  },
+  "younger, mola masked": {
+   "class 1": {
+    "n": 548,
+    "median": 1.046,
+    "ci95": [
+     1.025,
+     1.059
+    ]
+   },
+   "class 2": {
+    "n": 891,
+    "median": 1.029,
+    "ci95": [
+     1.019,
+     1.043
+    ]
+   },
+   "class 3": {
+    "n": 791,
+    "median": 1.012,
+    "ci95": [
+     1.004,
+     1.021
+    ]
+   },
+   "class 4": {
+    "n": 176,
+    "median": 0.963,
+    "ci95": [
+     0.937,
+     0.988
+    ]
+   }
+  }
+ },
+ "synthetic": {
+  "mola p5": {
+   "plain": {
+    "older measured/true": {
+     "n": 2053,
+     "median": 0.999,
+     "ci95": [
+      0.998,
+      1.0
+     ]
+    },
+    "older 16-84%": [
+     0.911,
+     1.155
+    ],
+    "older mean": 1.099,
+    "younger measured/true": {
+     "n": 2053,
+     "median": 1.123,
+     "ci95": [
+      1.114,
+      1.132
+     ]
+    },
+    "younger 16-84%": [
+     1.034,
+     1.464
+    ],
+    "true share": 0.6824,
+    "measured share": 0.7886,
+    "order right": 0.8753,
+    "both >= 10 km": {
+     "n": 1192,
+     "true share": 0.6611,
+     "measured share": 0.755
+    }
+   },
+   "masked": {
+    "older measured/true": {
+     "n": 2053,
+     "median": 0.98,
+     "ci95": [
+      0.977,
+      0.984
+     ]
+    },
+    "older 16-84%": [
+     0.862,
+     1.033
+    ],
+    "older mean": 0.975,
+    "younger measured/true": {
+     "n": 2053,
+     "median": 1.066,
+     "ci95": [
+      1.06,
+      1.071
+     ]
+    },
+    "younger 16-84%": [
+     1.001,
+     1.294
+    ],
+    "true share": 0.6824,
+    "measured share": 0.7457,
+    "order right": 0.9104,
+    "both >= 10 km": {
+     "n": 1192,
+     "true share": 0.6611,
+     "measured share": 0.7332
+    }
+   }
+  },
+  "mola p50": {
+   "plain": {
+    "older measured/true": {
+     "n": 1973,
+     "median": 0.981,
+     "ci95": [
+      0.978,
+      0.983
+     ]
+    },
+    "older 16-84%": [
+     0.837,
+     1.021
+    ],
+    "older mean": 0.938,
+    "younger measured/true": {
+     "n": 1973,
+     "median": 1.039,
+     "ci95": [
+      1.035,
+      1.044
+     ]
+    },
+    "younger 16-84%": [
+     0.998,
+     1.208
+    ],
+    "true share": 0.7086,
+    "measured share": 0.7734,
+    "order right": 0.9321,
+    "both >= 10 km": {
+     "n": 1148,
+     "true share": 0.6916,
+     "measured share": 0.7561
+    }
+   },
+   "masked": {
+    "older measured/true": {
+     "n": 1973,
+     "median": 0.974,
+     "ci95": [
+      0.969,
+      0.977
+     ]
+    },
+    "older 16-84%": [
+     0.836,
+     1.021
+    ],
+    "older mean": 0.942,
+    "younger measured/true": {
+     "n": 1973,
+     "median": 1.01,
+     "ci95": [
+      1.007,
+      1.014
+     ]
+    },
+    "younger 16-84%": [
+     0.942,
+     1.131
+    ],
+    "true share": 0.7086,
+    "measured share": 0.7258,
+    "order right": 0.9341,
+    "both >= 10 km": {
+     "n": 1148,
+     "true share": 0.6916,
+     "measured share": 0.7195
+    }
+   }
+  },
+  "mesa p5": {
+   "plain": {
+    "older measured/true": {
+     "n": 2072,
+     "median": 0.999,
+     "ci95": [
+      0.997,
+      1.0
+     ]
+    },
+    "older 16-84%": [
+     0.916,
+     1.146
+    ],
+    "older mean": 1.095,
+    "younger measured/true": {
+     "n": 2072,
+     "median": 1.132,
+     "ci95": [
+      1.121,
+      1.141
+     ]
+    },
+    "younger 16-84%": [
+     1.035,
+     1.494
+    ],
+    "true share": 0.6564,
+    "measured share": 0.7708,
+    "order right": 0.8663,
+    "both >= 10 km": {
+     "n": 1203,
+     "true share": 0.6376,
+     "measured share": 0.7357
+    }
+   },
+   "masked": {
+    "older measured/true": {
+     "n": 2072,
+     "median": 0.981,
+     "ci95": [
+      0.978,
+      0.984
+     ]
+    },
+    "older 16-84%": [
+     0.864,
+     1.028
+    ],
+    "older mean": 0.976,
+    "younger measured/true": {
+     "n": 2072,
+     "median": 1.065,
+     "ci95": [
+      1.058,
+      1.071
+     ]
+    },
+    "younger 16-84%": [
+     0.999,
+     1.299
+    ],
+    "true share": 0.6564,
+    "measured share": 0.7278,
+    "order right": 0.9054,
+    "both >= 10 km": {
+     "n": 1203,
+     "true share": 0.6376,
+     "measured share": 0.7165
+    }
+   }
+  },
+  "mesa p50": {
+   "plain": {
+    "older measured/true": {
+     "n": 2004,
+     "median": 0.981,
+     "ci95": [
+      0.978,
+      0.985
+     ]
+    },
+    "older 16-84%": [
+     0.841,
+     1.018
+    ],
+    "older mean": 0.939,
+    "younger measured/true": {
+     "n": 2004,
+     "median": 1.042,
+     "ci95": [
+      1.038,
+      1.047
+     ]
+    },
+    "younger 16-84%": [
+     0.998,
+     1.225
+    ],
+    "true share": 0.6816,
+    "measured share": 0.7565,
+    "order right": 0.9242,
+    "both >= 10 km": {
+     "n": 1165,
+     "true share": 0.6618,
+     "measured share": 0.7382
+    }
+   },
+   "masked": {
+    "older measured/true": {
+     "n": 2004,
+     "median": 0.974,
+     "ci95": [
+      0.971,
+      0.976
+     ]
+    },
+    "older 16-84%": [
+     0.836,
+     1.019
+    ],
+    "older mean": 0.943,
+    "younger measured/true": {
+     "n": 2004,
+     "median": 1.008,
+     "ci95": [
+      1.005,
+      1.012
+     ]
+    },
+    "younger 16-84%": [
+     0.936,
+     1.127
+    ],
+    "true share": 0.6816,
+    "measured share": 0.7021,
+    "order right": 0.9296,
+    "both >= 10 km": {
+     "n": 1165,
+     "true share": 0.6618,
+     "measured share": 0.6961
+    }
+   }
+  }
+ },
+ "hirise_3km": {
+  "robbins": {
+   "n": 25,
+   "median": 0.72,
+   "ci95": [
+    0.67,
+    0.83
+   ]
+  },
+  "mesa": {
+   "n": 29,
+   "median": 0.9,
+   "ci95": [
+    0.781,
+    0.953
+   ]
+  },
+  "this method on mola": {
+   "n": 29,
+   "median": 0.718,
+   "ci95": [
+    0.513,
+    0.808
+   ]
+  }
+ },
+ "degradation": {
+  "isolated: robbins": {
+   "n": 17805,
+   "spearman score": 0.733,
+   "spearman class": 0.654
+  },
+  "isolated: mola": {
+   "n": 17805,
+   "spearman score": 0.72,
+   "spearman class": 0.643
+  },
+  "isolated: mesa": {
+   "n": 17805,
+   "spearman score": 0.76,
+   "spearman class": 0.681
+  },
+  "older: robbins": {
+   "n": 4044,
+   "spearman score": 0.617,
+   "spearman class": 0.487
+  },
+  "older: mola plain": {
+   "n": 4044,
+   "spearman score": 0.609,
+   "spearman class": 0.456
+  },
+  "older: mola masked": {
+   "n": 4044,
+   "spearman score": 0.594,
+   "spearman class": 0.459
+  },
+  "older: mesa plain": {
+   "n": 4044,
+   "spearman score": 0.629,
+   "spearman class": 0.471
+  },
+  "older: mesa masked": {
+   "n": 4044,
+   "spearman score": 0.615,
+   "spearman class": 0.476
+  },
+  "younger: robbins": {
+   "n": 2397,
+   "spearman score": 0.627,
+   "spearman class": 0.536
+  },
+  "younger: mola plain": {
+   "n": 2397,
+   "spearman score": 0.574,
+   "spearman class": 0.489
+  },
+  "younger: mola masked": {
+   "n": 2397,
+   "spearman score": 0.564,
+   "spearman class": 0.477
+  },
+  "younger: mesa plain": {
+   "n": 2397,
+   "spearman score": 0.641,
+   "spearman class": 0.552
+  },
+  "younger: mesa masked": {
+   "n": 2397,
+   "spearman score": 0.638,
+   "spearman class": 0.548
+  }
+ },
+ "crosscut": {
+  ">=3 km: robbins": {
+   "all": {
+    "n": 2084,
+    "frac": 0.8181,
+    "ci95": [
+     0.801,
+     0.834
+    ]
+   },
+   "arc_only": {
+    "n": 1541,
+    "frac": 0.7956,
+    "ci95": [
+     0.775,
+     0.816
+    ]
+   }
+  },
+  ">=3 km: mola plain p5": {
+   "all": {
+    "n": 2084,
+    "frac": 0.7903,
+    "ci95": [
+     0.772,
+     0.809
+    ]
+   },
+   "arc_only": {
+    "n": 1541,
+    "frac": 0.769,
+    "ci95": [
+     0.749,
+     0.79
+    ]
+   },
+   "same order as robbins": 0.8983
+  },
+  ">=3 km: mola plain p50": {
+   "all": {
+    "n": 2084,
+    "frac": 0.8124,
+    "ci95": [
+     0.795,
+     0.828
+    ]
+   },
+   "arc_only": {
+    "n": 1541,
+    "frac": 0.782,
+    "ci95": [
+     0.762,
+     0.802
+    ]
+   },
+   "same order as robbins": 0.9031
+  },
+  ">=3 km: mola masked p5": {
+   "all": {
+    "n": 2084,
+    "frac": 0.75,
+    "ci95": [
+     0.732,
+     0.768
+    ]
+   },
+   "arc_only": {
+    "n": 1541,
+    "frac": 0.7236,
+    "ci95": [
+     0.701,
+     0.746
+    ]
+   },
+   "same order as robbins": 0.8704
+  },
+  ">=3 km: mola masked p50": {
+   "all": {
+    "n": 2084,
+    "frac": 0.761,
+    "ci95": [
+     0.743,
+     0.78
+    ]
+   },
+   "arc_only": {
+    "n": 1541,
+    "frac": 0.7281,
+    "ci95": [
+     0.706,
+     0.75
+    ]
+   },
+   "same order as robbins": 0.8719
+  },
+  ">=3 km: mesa plain p5": {
+   "all": {
+    "n": 2084,
+    "frac": 0.8023,
+    "ci95": [
+     0.785,
+     0.82
+    ]
+   },
+   "arc_only": {
+    "n": 1541,
+    "frac": 0.7813,
+    "ci95": [
+     0.761,
+     0.801
+    ]
+   },
+   "same order as robbins": 0.8988
+  },
+  ">=3 km: mesa plain p50": {
+   "all": {
+    "n": 2084,
+    "frac": 0.8335,
+    "ci95": [
+     0.817,
+     0.849
+    ]
+   },
+   "arc_only": {
+    "n": 1541,
+    "frac": 0.8066,
+    "ci95": [
+     0.788,
+     0.826
+    ]
+   },
+   "same order as robbins": 0.9155
+  },
+  ">=3 km: mesa masked p5": {
+   "all": {
+    "n": 2084,
+    "frac": 0.7682,
+    "ci95": [
+     0.75,
+     0.786
+    ]
+   },
+   "arc_only": {
+    "n": 1541,
+    "frac": 0.743,
+    "ci95": [
+     0.721,
+     0.765
+    ]
+   },
+   "same order as robbins": 0.882
+  },
+  ">=3 km: mesa masked p50": {
+   "all": {
+    "n": 2084,
+    "frac": 0.7845,
+    "ci95": [
+     0.767,
+     0.801
+    ]
+   },
+   "arc_only": {
+    "n": 1541,
+    "frac": 0.7528,
+    "ci95": [
+     0.731,
+     0.774
+    ]
+   },
+   "same order as robbins": 0.8868
+  },
+  ">=5 km: robbins": {
+   "all": {
+    "n": 1869,
+    "frac": 0.8266,
+    "ci95": [
+     0.808,
+     0.844
+    ]
+   },
+   "arc_only": {
+    "n": 1350,
+    "frac": 0.8044,
+    "ci95": [
+     0.784,
+     0.825
+    ]
+   }
+  },
+  ">=5 km: mola plain p5": {
+   "all": {
+    "n": 1869,
+    "frac": 0.8004,
+    "ci95": [
+     0.783,
+     0.819
+    ]
+   },
+   "arc_only": {
+    "n": 1350,
+    "frac": 0.7793,
+    "ci95": [
+     0.757,
+     0.801
+    ]
+   },
+   "same order as robbins": 0.8935
+  },
+  ">=5 km: mola plain p50": {
+   "all": {
+    "n": 1869,
+    "frac": 0.8309,
+    "ci95": [
+     0.814,
+     0.848
+    ]
+   },
+   "arc_only": {
+    "n": 1350,
+    "frac": 0.8015,
+    "ci95": [
+     0.779,
+     0.823
+    ]
+   },
+   "same order as robbins": 0.9069
+  },
+  ">=5 km: mola masked p5": {
+   "all": {
+    "n": 1869,
+    "frac": 0.7603,
+    "ci95": [
+     0.741,
+     0.78
+    ]
+   },
+   "arc_only": {
+    "n": 1350,
+    "frac": 0.7333,
+    "ci95": [
+     0.711,
+     0.756
+    ]
+   },
+   "same order as robbins": 0.8652
+  },
+  ">=5 km: mola masked p50": {
+   "all": {
+    "n": 1869,
+    "frac": 0.778,
+    "ci95": [
+     0.759,
+     0.797
+    ]
+   },
+   "arc_only": {
+    "n": 1350,
+    "frac": 0.7444,
+    "ci95": [
+     0.721,
+     0.767
+    ]
+   },
+   "same order as robbins": 0.8743
+  },
+  ">=5 km: mesa plain p5": {
+   "all": {
+    "n": 1869,
+    "frac": 0.8074,
+    "ci95": [
+     0.789,
+     0.826
+    ]
+   },
+   "arc_only": {
+    "n": 1350,
+    "frac": 0.7859,
+    "ci95": [
+     0.764,
+     0.807
+    ]
+   },
+   "same order as robbins": 0.8941
+  },
+  ">=5 km: mesa plain p50": {
+   "all": {
+    "n": 1869,
+    "frac": 0.8448,
+    "ci95": [
+     0.827,
+     0.861
+    ]
+   },
+   "arc_only": {
+    "n": 1350,
+    "frac": 0.8156,
+    "ci95": [
+     0.795,
+     0.837
+    ]
+   },
+   "same order as robbins": 0.9144
+  },
+  ">=5 km: mesa masked p5": {
+   "all": {
+    "n": 1869,
+    "frac": 0.7731,
+    "ci95": [
+     0.754,
+     0.792
+    ]
+   },
+   "arc_only": {
+    "n": 1350,
+    "frac": 0.7452,
+    "ci95": [
+     0.721,
+     0.767
+    ]
+   },
+   "same order as robbins": 0.8759
+  },
+  ">=5 km: mesa masked p50": {
+   "all": {
+    "n": 1869,
+    "frac": 0.794,
+    "ci95": [
+     0.775,
+     0.812
+    ]
+   },
+   "arc_only": {
+    "n": 1350,
+    "frac": 0.7593,
+    "ci95": [
+     0.736,
+     0.782
+    ]
+   },
+   "same order as robbins": 0.8839
+  },
+  ">=10 km: robbins": {
+   "all": {
+    "n": 1388,
+    "frac": 0.8307,
+    "ci95": [
+     0.811,
+     0.849
+    ]
+   },
+   "arc_only": {
+    "n": 954,
+    "frac": 0.804,
+    "ci95": [
+     0.78,
+     0.828
+    ]
+   }
+  },
+  ">=10 km: mola plain p5": {
+   "all": {
+    "n": 1388,
+    "frac": 0.8098,
+    "ci95": [
+     0.79,
+     0.831
+    ]
+   },
+   "arc_only": {
+    "n": 954,
+    "frac": 0.783,
+    "ci95": [
+     0.756,
+     0.809
+    ]
+   },
+   "same order as robbins": 0.8869
+  },
+  ">=10 km: mola plain p50": {
+   "all": {
+    "n": 1388,
+    "frac": 0.8494,
+    "ci95": [
+     0.83,
+     0.868
+    ]
+   },
+   "arc_only": {
+    "n": 954,
+    "frac": 0.8166,
+    "ci95": [
+     0.792,
+     0.841
+    ]
+   },
+   "same order as robbins": 0.9121
+  },
+  ">=10 km: mola masked p5": {
+   "all": {
+    "n": 1388,
+    "frac": 0.7767,
+    "ci95": [
+     0.754,
+     0.798
+    ]
+   },
+   "arc_only": {
+    "n": 954,
+    "frac": 0.7421,
+    "ci95": [
+     0.715,
+     0.768
+    ]
+   },
+   "same order as robbins": 0.8682
+  },
+  ">=10 km: mola masked p50": {
+   "all": {
+    "n": 1388,
+    "frac": 0.7997,
+    "ci95": [
+     0.778,
+     0.821
+    ]
+   },
+   "arc_only": {
+    "n": 954,
+    "frac": 0.761,
+    "ci95": [
+     0.735,
+     0.787
+    ]
+   },
+   "same order as robbins": 0.8811
+  },
+  ">=10 km: mesa plain p5": {
+   "all": {
+    "n": 1388,
+    "frac": 0.8141,
+    "ci95": [
+     0.794,
+     0.834
+    ]
+   },
+   "arc_only": {
+    "n": 954,
+    "frac": 0.7872,
+    "ci95": [
+     0.76,
+     0.812
+    ]
+   },
+   "same order as robbins": 0.8883
+  },
+  ">=10 km: mesa plain p50": {
+   "all": {
+    "n": 1388,
+    "frac": 0.8537,
+    "ci95": [
+     0.834,
+     0.872
+    ]
+   },
+   "arc_only": {
+    "n": 954,
+    "frac": 0.8176,
+    "ci95": [
+     0.792,
+     0.842
+    ]
+   },
+   "same order as robbins": 0.9135
+  },
+  ">=10 km: mesa masked p5": {
+   "all": {
+    "n": 1388,
+    "frac": 0.7795,
+    "ci95": [
+     0.757,
+     0.802
+    ]
+   },
+   "arc_only": {
+    "n": 954,
+    "frac": 0.7432,
+    "ci95": [
+     0.715,
+     0.77
+    ]
+   },
+   "same order as robbins": 0.8739
+  },
+  ">=10 km: mesa masked p50": {
+   "all": {
+    "n": 1388,
+    "frac": 0.8033,
+    "ci95": [
+     0.782,
+     0.824
+    ]
+   },
+   "arc_only": {
+    "n": 954,
+    "frac": 0.76,
+    "ci95": [
+     0.733,
+     0.786
+    ]
+   },
+   "same order as robbins": 0.8862
+  }
+ },
+ "crosscut_all_pairs": {
+  ">=3 km: mesa p5": {
+   "all": {
+    "n": 4664,
+    "frac": 0.7521,
+    "ci95": [
+     0.74,
+     0.764
+    ]
+   },
+   "arc_only": {
+    "n": 3804,
+    "frac": 0.729,
+    "ci95": [
+     0.715,
+     0.743
+    ]
+   }
+  },
+  ">=3 km: mesa p50": {
+   "all": {
+    "n": 4664,
+    "frac": 0.7551,
+    "ci95": [
+     0.743,
+     0.767
+    ]
+   },
+   "arc_only": {
+    "n": 3804,
+    "frac": 0.725,
+    "ci95": [
+     0.711,
+     0.739
+    ]
+   }
+  },
+  ">=3 km: robbins": {
+   "all": {
+    "n": 3759,
+    "frac": 0.7941,
+    "ci95": [
+     0.781,
+     0.808
+    ]
+   },
+   "arc_only": {
+    "n": 2994,
+    "frac": 0.7745,
+    "ci95": [
+     0.759,
+     0.79
+    ]
+   }
+  },
+  ">=5 km: mola p5": {
+   "all": {
+    "n": 3334,
+    "frac": 0.7633,
+    "ci95": [
+     0.749,
+     0.777
+    ]
+   },
+   "arc_only": {
+    "n": 2536,
+    "frac": 0.739,
+    "ci95": [
+     0.721,
+     0.755
+    ]
+   }
+  },
+  ">=5 km: mola p50": {
+   "all": {
+    "n": 3334,
+    "frac": 0.7771,
+    "ci95": [
+     0.762,
+     0.791
+    ]
+   },
+   "arc_only": {
+    "n": 2536,
+    "frac": 0.7449,
+    "ci95": [
+     0.728,
+     0.761
+    ]
+   }
+  },
+  ">=5 km: mesa p5": {
+   "all": {
+    "n": 3334,
+    "frac": 0.7852,
+    "ci95": [
+     0.771,
+     0.799
+    ]
+   },
+   "arc_only": {
+    "n": 2536,
+    "frac": 0.7638,
+    "ci95": [
+     0.748,
+     0.78
+    ]
+   }
+  },
+  ">=5 km: mesa p50": {
+   "all": {
+    "n": 3334,
+    "frac": 0.8065,
+    "ci95": [
+     0.793,
+     0.819
+    ]
+   },
+   "arc_only": {
+    "n": 2536,
+    "frac": 0.7784,
+    "ci95": [
+     0.762,
+     0.794
+    ]
+   }
+  },
+  ">=5 km: robbins": {
+   "all": {
+    "n": 2908,
+    "frac": 0.8126,
+    "ci95": [
+     0.799,
+     0.827
+    ]
+   },
+   "arc_only": {
+    "n": 2188,
+    "frac": 0.7925,
+    "ci95": [
+     0.775,
+     0.809
+    ]
+   }
+  },
+  ">=10 km: mola p5": {
+   "all": {
+    "n": 1992,
+    "frac": 0.7992,
+    "ci95": [
+     0.782,
+     0.817
+    ]
+   },
+   "arc_only": {
+    "n": 1371,
+    "frac": 0.7732,
+    "ci95": [
+     0.751,
+     0.796
+    ]
+   }
+  },
+  ">=10 km: mola p50": {
+   "all": {
+    "n": 1992,
+    "frac": 0.8358,
+    "ci95": [
+     0.82,
+     0.852
+    ]
+   },
+   "arc_only": {
+    "n": 1371,
+    "frac": 0.806,
+    "ci95": [
+     0.786,
+     0.826
+    ]
+   }
+  },
+  ">=10 km: mesa p5": {
+   "all": {
+    "n": 1992,
+    "frac": 0.8097,
+    "ci95": [
+     0.793,
+     0.827
+    ]
+   },
+   "arc_only": {
+    "n": 1371,
+    "frac": 0.7848,
+    "ci95": [
+     0.763,
+     0.807
+    ]
+   }
+  },
+  ">=10 km: mesa p50": {
+   "all": {
+    "n": 1992,
+    "frac": 0.8419,
+    "ci95": [
+     0.825,
+     0.857
+    ]
+   },
+   "arc_only": {
+    "n": 1371,
+    "frac": 0.8096,
+    "ci95": [
+     0.788,
+     0.831
+    ]
+   }
+  },
+  ">=10 km: robbins": {
+   "all": {
+    "n": 1821,
+    "frac": 0.8325,
+    "ci95": [
+     0.814,
+     0.85
+    ]
+   },
+   "arc_only": {
+    "n": 1250,
+    "frac": 0.8072,
+    "ci95": [
+     0.785,
+     0.829
+    ]
+   }
+  }
+ },
+ "robbins_over_masked": {
+  "isolated": {
+   "class 1": {
+    "n": 1417,
+    "median": 1.018,
+    "ci95": [
+     1.009,
+     1.026
+    ]
+   },
+   "class 2": {
+    "n": 808,
+    "median": 1.029,
+    "ci95": [
+     1.014,
+     1.039
+    ]
+   },
+   "class 3": {
+    "n": 638,
+    "median": 1.056,
+    "ci95": [
+     1.049,
+     1.062
+    ]
+   }
+  },
+  "older": {
+   "class 1": {
+    "n": 2263,
+    "median": 0.999,
+    "ci95": [
+     0.991,
+     1.01
+    ]
+   },
+   "class 2": {
+    "n": 1297,
+    "median": 0.98,
+    "ci95": [
+     0.974,
+     0.985
+    ]
+   },
+   "class 3": {
+    "n": 183,
+    "median": 1.013,
+    "ci95": [
+     1.002,
+     1.033
+    ]
+   }
+  },
+  "younger": {
+   "class 1": {
+    "n": 469,
+    "median": 1.02,
+    "ci95": [
+     0.999,
+     1.039
+    ]
+   },
+   "class 2": {
+    "n": 670,
+    "median": 1.025,
+    "ci95": [
+     1.014,
+     1.036
+    ]
+   },
+   "class 3": {
+    "n": 443,
+    "median": 1.054,
+    "ci95": [
+     1.039,
+     1.064
+    ]
+   }
+  }
+ },
+ "rate_minus_masked_points": {
+  ">=5 km: robbins": [
+   4.9,
+   3.2,
+   6.3
+  ],
+  ">=5 km: mola plain p5": [
+   2.2,
+   0.7,
+   3.6
+  ],
+  ">=5 km: mola plain p50": [
+   5.3,
+   4.1,
+   6.6
+  ],
+  ">=5 km: mesa plain p5": [
+   2.9,
+   1.3,
+   4.7
+  ],
+  ">=5 km: mesa plain p50": [
+   6.7,
+   5.3,
+   8.0
+  ],
+  ">=5 km: mesa masked p50": [
+   1.6,
+   0.8,
+   2.5
+  ],
+  ">=10 km: robbins": [
+   3.1,
+   1.3,
+   4.8
+  ],
+  ">=10 km: mola plain p5": [
+   1.0,
+   -0.8,
+   2.8
+  ],
+  ">=10 km: mola plain p50": [
+   5.0,
+   3.7,
+   6.4
+  ],
+  ">=10 km: mesa plain p5": [
+   1.4,
+   -0.4,
+   3.2
+  ],
+  ">=10 km: mesa plain p50": [
+   5.4,
+   4.0,
+   7.0
+  ],
+  ">=10 km: mesa masked p50": [
+   0.4,
+   -0.4,
+   1.2
+  ]
+ },
+ "order_differs_10km": {
+  "n pairs": 1388,
+  "robbins and masked differ": 165,
+  "only robbins has younger deeper": 104
+ }
+}
