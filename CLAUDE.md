@@ -32,6 +32,7 @@ The full pipeline is in the README under "Running the pipeline". It runs in orde
 - `mcgraph/graph.py`: **edges point older → younger.** `edge_table(pairs, min_conf)` filters by confidence (`high` > `medium` > `low`). The default is `medium`, which excludes topography-only edges (`low`), possible basin rings, and near-concentric duplicates. It also computes `break_cycles`, node metrics (`depth`, `height`, transitive counts, components), and the Hasse diagram (transitive reduction).
 - Node indices are row positions in the catalog. Public outputs are also keyed by Robbins `CRATER_ID`; keep both columns when changing exports.
 - `mcgraph/mesa.py` (`MesaDEM`) reads MESA v1, the 18 m global DEM predicted from CTX images, by streaming tiles from the remote GeoTIFF into a cache in `work/mesa/tiles/`. Level L has 18·2^L m pixels. `mcgraph/depth.py` recenters craters and measures depths on any DEM.
+- `mcgraph/style.py` holds the figure colors ("rust and teal"). Every figure script imports them from there; do not put hex colors in a figure script. The explorer page has its own colors.
 - `mcgraph/units.py`: host geologic units are attributes only, never edges (see README "Limitations").
 
 ### MESA and secondary-crater analyses

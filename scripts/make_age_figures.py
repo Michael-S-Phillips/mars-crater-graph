@@ -16,9 +16,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True); ap.add_argument("--fig", required=True)
 a = ap.parse_args()
 
-INK, INK2, MUTED, GRID = "#0b0b0b", "#52514e", "#898781", "#e1e0d9"
-BLUE, ORANGE = "#2a78d6", "#eb6834"
-DEG_COLORS = {1: "#0d366b", 2: "#1c5cab", 3: "#3987e5", 4: "#86b6ef"}  # darker = more degraded
+from mcgraph.style import INK, INK2, MUTED, GRID, OLDER, YOUNGER, DEG_COLORS
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "text.color": INK,
                      "axes.edgecolor": MUTED, "axes.labelcolor": INK2,
                      "xtick.color": MUTED, "ytick.color": MUTED,
@@ -77,7 +75,7 @@ rat = np.array([v["ratio"] for v in bd.values()])
 rlo = np.array([v["ratio_95"][0] for v in bd.values()]); rhi = np.array([v["ratio_95"][1] for v in bd.values()])
 ax.axhline(1, color=MUTED, lw=1, ls=(0, (3, 3)))
 ax.text(3.05, 1.04, "no difference", fontsize=7, color=MUTED, ha="right", va="bottom")
-ax.errorbar(xs, rat, yerr=[rat - rlo, rhi - rat], fmt="o", color=BLUE, ms=6, lw=1.5, capsize=0)
+ax.errorbar(xs, rat, yerr=[rat - rlo, rhi - rat], fmt="o", color=YOUNGER, ms=6, lw=1.5, capsize=0)
 for xx, yy in zip(xs, rat):
     ax.text(xx * 1.06, yy, f"{yy:.2f}", fontsize=7.5, color=INK2, va="center")
 ax.set_xscale("log"); ax.set_xticks(xs); ax.set_xticklabels([f"{v:g}" for v in xs]); ax.minorticks_off()
@@ -90,7 +88,7 @@ ax = axs[2]
 fi = np.array([v["frac_inverted"] for v in bd.values()]) * 100
 flo = np.array([v["frac_inverted_95"][0] for v in bd.values()]) * 100
 fhi = np.array([v["frac_inverted_95"][1] for v in bd.values()]) * 100
-ax.errorbar(xs, fi, yerr=[fi - flo, fhi - fi], fmt="o", color=ORANGE, ms=6, lw=1.5, capsize=0)
+ax.errorbar(xs, fi, yerr=[fi - flo, fhi - fi], fmt="o", color=OLDER, ms=6, lw=1.5, capsize=0)
 for xx, yy in zip(xs, fi):
     ax.text(xx * 1.06, yy, f"{yy:.1f}%", fontsize=7.5, color=INK2, va="center")
 ax.set_xscale("log"); ax.set_xticks(xs); ax.set_xticklabels([f"{v:g}" for v in xs]); ax.minorticks_off()
@@ -124,7 +122,7 @@ for j, v in enumerate(rows):
     qu = t_of_n1(grid[[np.searchsorted(c, q) for q in (0.025, 0.16, 0.5, 0.84, 0.975)]])
     ts = t_of_n1(grid[S[:, spos[v]]])
     qc = np.quantile(ts, [0.025, 0.16, 0.5, 0.84, 0.975])
-    for q, off, col in ((qu, 0.17, MUTED), (qc, -0.17, BLUE)):
+    for q, off, col in ((qu, 0.17, MUTED), (qc, -0.17, YOUNGER)):
         if q[0] < XMIN:
             ax.plot(XMIN + 0.02, yv + off, marker="<", color=col, ms=4, mew=0, clip_on=False)
         ax.plot([max(q[0], XMIN + 0.02), q[4]], [yv + off] * 2, color=col, lw=1, solid_capstyle="round")
@@ -138,7 +136,7 @@ ax.set_yticks([]); ax.spines["left"].set_visible(False)
 ax.set_xlim(XMIN, 3.95)
 ax.set_xlabel("Model formation age (Ga), Hartmann & Neukum (2001) chronology")
 ax.plot([], [], color=MUTED, lw=4, label="interior count only")
-ax.plot([], [], color=BLUE, lw=4, label="count + superposition order")
+ax.plot([], [], color=YOUNGER, lw=4, label="count + superposition order")
 ax.legend(loc="upper left", fontsize=7.5, frameon=False, bbox_to_anchor=(0.0, 1.02))
 
 fig.suptitle("Copernicus crater (49°S, 169°W) and the seven craters ≥10 km superposed on it",

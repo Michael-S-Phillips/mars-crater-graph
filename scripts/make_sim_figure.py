@@ -2,7 +2,7 @@
 
   python scripts/make_sim_figure.py --out outputs --fig figures [--erasure arc]
 """
-import argparse, json, os
+import argparse, json, os, sys
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -15,7 +15,8 @@ a = ap.parse_args()
 j = json.load(open(os.path.join(a.out, f"sim_compare_{a.erasure}.json")))
 obs, sim = j["observed_noachian"], j["simulated"]
 
-INK, INK2, MUTED, GRID, BLUE = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#2a78d6"
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from mcgraph.style import INK, INK2, MUTED, GRID, YOUNGER
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": MUTED,
                      "axes.labelcolor": INK2, "xtick.color": MUTED, "ytick.color": MUTED,
                      "axes.spines.top": False, "axes.spines.right": False})
@@ -34,7 +35,7 @@ for ax, (okey, e_all, e_dec, title) in zip(axs, panels):
     x = np.arange(K)
     for filt, ekey, col, lab, ls in (
             ("none", e_all, MUTED, "simulated: impacts only, every relation recorded", (0, (4, 2))),
-            ("thin_oldest", e_dec, BLUE, "simulated: + erosion of oldest craters + pipeline decision rates", "-")):
+            ("thin_oldest", e_dec, YOUNGER, "simulated: + erosion of oldest craters + pipeline decision rates", "-")):
         R = runs(filt, ekey)
         m = R.mean(0)
         ok = m > 0

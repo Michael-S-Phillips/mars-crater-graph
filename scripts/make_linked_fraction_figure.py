@@ -3,7 +3,7 @@ by diameter and by host-unit period (values as in the paper's Figure 3 table).
 
   python scripts/make_linked_fraction_figure.py --nodes outputs/nodes.csv.gz --fig figures
 """
-import argparse, os
+import argparse, os, sys
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -21,9 +21,10 @@ nodes["bin"] = pd.cut(nodes.D_km, edges, right=False, labels=labels)
 frac = (nodes.groupby(["unit_period", "bin"], observed=False).in_graph.mean() * 100).unstack()
 print(frac.round(1))
 
-INK, INK2, MUTED, GRID = "#0b0b0b", "#52514e", "#898781", "#e1e0d9"
-SERIES = [("N", "Noachian units", "#2a78d6", "o"), ("H", "Hesperian units", "#eb6834", "s"),
-          ("A", "Amazonian units", "#1baf7a", "^")]
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from mcgraph.style import INK, INK2, MUTED, GRID, PERIOD_COLORS
+SERIES = [("N", "Noachian units", PERIOD_COLORS["N"], "o"), ("H", "Hesperian units", PERIOD_COLORS["H"], "s"),
+          ("A", "Amazonian units", PERIOD_COLORS["A"], "^")]
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": MUTED,
                      "axes.labelcolor": INK2, "xtick.color": MUTED, "ytick.color": MUTED,
                      "axes.spines.top": False, "axes.spines.right": False})

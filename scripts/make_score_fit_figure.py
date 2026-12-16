@@ -2,7 +2,7 @@
 
   python scripts/make_score_fit_figure.py --out outputs --fig figures
 """
-import argparse, json, os
+import argparse, json, os, sys
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -16,7 +16,8 @@ J = lambda t: json.load(open(os.path.join(a.out, f"sim_score_fit_{t}.json")))
 g1t, bt, bc = J("grid1_trend"), J("best_trend"), J("best_clamp")
 g2 = {c: pd.DataFrame(J(f"grid2_{c}")["grid"]) for c in ("trend", "clamp")}
 
-INK, INK2, MUTED, GRID, BLUE, ORANGE, AQUA = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#2a78d6", "#eb6834", "#1baf7a"
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from mcgraph.style import INK, INK2, MUTED, GRID, OLDER, YOUNGER, FOURTH
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": MUTED,
                      "axes.labelcolor": INK2, "xtick.color": MUTED, "ytick.color": MUTED,
                      "axes.spines.top": False, "axes.spines.right": False})
@@ -29,9 +30,9 @@ for b, (lo, hi) in enumerate(bt["small_bins"]):
     ax.bar(xc, o, width=0.092, color=GRID, label="observed (Noachian units)")
     ax.plot(xc, g1t["fit_without_scores"]["sfrac"][b], ls=(0, (4, 2)), color=MUTED, lw=1.8, marker="o", ms=3,
             label="depth fit only: κ_late = 0.3")
-    ax.plot(xc, bt["fit"]["sfrac"][b], color=BLUE, lw=2, marker="o", ms=3.5,
+    ax.plot(xc, bt["fit"]["sfrac"][b], color=YOUNGER, lw=2, marker="o", ms=3.5,
             label="with scores, size-trend calibration: κ_late = 70")
-    ax.plot(xc, bc["fit"]["sfrac"][b], color=ORANGE, lw=1.5, ls=(0, (1, 1.5)), marker="s", ms=3,
+    ax.plot(xc, bc["fit"]["sfrac"][b], color=OLDER, lw=1.5, ls=(0, (1, 1.5)), marker="s", ms=3,
             label="with scores, clamped calibration: κ_late = 20")
     ax.set_xlim(0, 1); ax.set_ylim(0, 0.66 if b == 0 else 0.5)
     ax.set_xlabel("Rim degradation score")
@@ -42,7 +43,7 @@ for b, (lo, hi) in enumerate(bt["small_bins"]):
 axs[0].legend(fontsize=6.5, frameon=False, loc="upper left")
 
 ax = axs[3]
-cols = {"1_2": BLUE, "2_3": ORANGE, "3_5": AQUA}
+cols = {"1_2": YOUNGER, "2_3": OLDER, "3_5": FOURTH}
 for calib, ke, ls in (("trend", 79191.0, "-"), ("clamp", 99661.8, (0, (4, 2)))):
     G = g2[calib]
     G = G[(np.isclose(G.kappa_early, ke)) & (G.eps_infill == 0)].sort_values("kappa_late")

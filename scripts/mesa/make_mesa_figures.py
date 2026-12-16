@@ -6,7 +6,7 @@ fig_mesa_validation.png  MESA depths against HiRISE and MOLA
 fig_mesa_rim_test.png    agreement of the rim-continuity vote with the rim-arc test
 fig_mesa_kappa.png       misfit of the degradation model against late diffusivity
 """
-import argparse, json, os
+import argparse, json, os, sys
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -16,7 +16,8 @@ import matplotlib.pyplot as plt
 ap = argparse.ArgumentParser()
 ap.add_argument("--mesa", required=True); ap.add_argument("--graph", required=True); ap.add_argument("--fig", required=True)
 a = ap.parse_args(); os.makedirs(a.fig, exist_ok=True)
-INK, INK2, MUTED, GRID, BLUE, ORANGE, AQUA = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#2a78d6", "#eb6834", "#1baf7a"
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
+from mcgraph.style import INK, INK2, MUTED, GRID, OLDER, YOUNGER, FOURTH
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": MUTED, "axes.labelcolor": INK2,
                      "xtick.color": MUTED, "ytick.color": MUTED, "axes.spines.top": False, "axes.spines.right": False})
 
@@ -33,8 +34,8 @@ def grid(ax, axis="y"):
 h = pd.read_csv(os.path.join(a.mesa, "hirise_depths.csv")); h = h[(h.h_depth > 0) & (h.m_depth > 0)]; h["r"] = h.m_depth / h.h_depth
 m = pd.read_parquet(os.path.join(a.mesa, "mola_mesa_depths.parquet")); m = m[(m.mola > 0.02) & (m.mesa > 0)]; m["r"] = m.mesa / m.mola
 fig, axs = plt.subplots(1, 2, figsize=(9, 3.6))
-for ax, t, col, bins, title in ((axs[0], h, BLUE, [1, 1.25, 1.5, 2, 3, 5, 5.5], "a  MESA / HiRISE depth, 143 craters"),
-                                (axs[1], m, ORANGE, [5, 7, 10, 14, 20, 30, 50, 80, 150], f"b  MESA / MOLA depth, {len(m):,} craters")):
+for ax, t, col, bins, title in ((axs[0], h, YOUNGER, [1, 1.25, 1.5, 2, 3, 5, 5.5], "a  MESA / HiRISE depth, 143 craters"),
+                                (axs[1], m, OLDER, [5, 7, 10, 14, 20, 30, 50, 80, 150], f"b  MESA / MOLA depth, {len(m):,} craters")):
     if len(t) < 1000:
         ax.plot(t.D_km, t.r, "o", ms=3.5, color="#bdbbb4", label="one crater")
     g = t.groupby(pd.cut(t.D_km, bins, right=False), observed=True).r.quantile([.16, .5, .84]).unstack()
@@ -54,8 +55,8 @@ print("HiRISE points above the axis:", int((h.r > 1.6).sum()))
 c = json.load(open(os.path.join(a.mesa, "compare_graph.json")))["topo_by_size"][:-1]
 lab = ["1–2", "2–3", "3–5", "5–10", "10–20", "≥20"]
 fig, ax = plt.subplots(figsize=(6.2, 3.6))
-for k, col, name, dx, mk in (("mola", MUTED, "MOLA", -0.24, "D"), ("mesa_catalog_centers", ORANGE, "MESA, catalog centers", -0.08, "s"),
-                             ("mesa_fitted_centers", AQUA, "MESA, recentered", 0.08, "^"), ("mesa_offset_centers", BLUE, "MESA, constant offset (used)", 0.24, "o")):
+for k, col, name, dx, mk in (("mola", MUTED, "MOLA", -0.24, "D"), ("mesa_catalog_centers", OLDER, "MESA, catalog centers", -0.08, "s"),
+                             ("mesa_fitted_centers", FOURTH, "MESA, recentered", 0.08, "^"), ("mesa_offset_centers", YOUNGER, "MESA, constant offset (used)", 0.24, "o")):
     for i, r in enumerate(c):
         v = r[k]["vs_arc"]
         if v["n"]:
@@ -69,8 +70,8 @@ finish(fig, "fig_mesa_rim_test.png")
 # ---- late diffusivity: what the depths alone and depths + scores prefer
 J = lambda t: pd.DataFrame(json.load(open(os.path.join(a.mesa, f"sim_score_fit_{t}.json")))["grid"])
 fig, axs = plt.subplots(1, 2, figsize=(9.4, 3.8), sharex=True)
-for t, name, col, mk in (("mola5", "MOLA, published envelope, ≥5 km", MUTED, "D"), ("mola5_p90", "MOLA, envelope refit to MOLA, ≥5 km", ORANGE, "s"),
-                         ("mesa5", "MESA, envelope refit to MESA, ≥5 km", BLUE, "o"), ("mesa3_20", "MESA, 3–5, 5–10, 10–20 km bins", AQUA, "^")):
+for t, name, col, mk in (("mola5", "MOLA, published envelope, ≥5 km", MUTED, "D"), ("mola5_p90", "MOLA, envelope refit to MOLA, ≥5 km", OLDER, "s"),
+                         ("mesa5", "MESA, envelope refit to MESA, ≥5 km", YOUNGER, "o"), ("mesa3_20", "MESA, 3–5, 5–10, 10–20 km bins", FOURTH, "^")):
     g = J(t)
     for ax, k in zip(axs, ("dev_noscore", "dev")):
         p = g.groupby("kappa_late")[k].min(); ax.plot(p.index, 100 * (p / p.min() - 1), color=col, lw=2, marker=mk, ms=5, label=name)

@@ -2,7 +2,7 @@
 
   python scripts/make_sensitivity_figure.py --out outputs --fig figures
 """
-import argparse, json, os
+import argparse, json, os, sys
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -16,7 +16,8 @@ V = [("sens_base", "Baseline: diffusion, step at 3.7 Ga"),
      ("sens_tornb", "Deeper fresh depth (median 1.0)"),
      ("sens_ramp", "Gradual decline (0.3 Gyr wide)"),
      ("sens_linear", "Early infill in place of diffusion")]
-INK, INK2, MUTED, GRID, BLUE, ORANGE = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#2a78d6", "#eb6834"
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from mcgraph.style import INK, INK2, MUTED, GRID, OLDER, YOUNGER
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": MUTED,
                      "axes.labelcolor": INK2, "xtick.color": MUTED, "ytick.color": MUTED,
                      "axes.spines.top": False, "axes.spines.right": False})
@@ -28,10 +29,10 @@ for (tag, lab), yy in zip(V, ypos):
     b, F = j["best"], j["fit"]
     rows.append((lab, b, F["xcut_frac"], F["dev_sfd"] + F["dev_q"] + F["dev_score"]))
     ax = axs[0]
-    ax.plot(b["kappa_late"], yy, "o", color=BLUE, ms=7, mec="white")
+    ax.plot(b["kappa_late"], yy, "o", color=YOUNGER, ms=7, mec="white")
     ax.text(b["kappa_late"] * 1.12, yy, f"{b['kappa_late']:.0f}", va="center", fontsize=7.5, color=INK2)
     ax = axs[1]
-    ax.plot(F["xcut_frac"], yy, "o", color=ORANGE if tag == "sens_linear" else BLUE, ms=7, mec="white")
+    ax.plot(F["xcut_frac"], yy, "o", color=OLDER if tag == "sens_linear" else YOUNGER, ms=7, mec="white")
     ax.text(F["xcut_frac"] + 0.008, yy + 0.18, f"{F['xcut_frac']:.2f}", fontsize=7.5, color=INK2)
 ax = axs[0]
 ax.axvspan(0.1, 10, color=GRID, alpha=0.6, lw=0)

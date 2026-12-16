@@ -24,9 +24,7 @@ ap.add_argument("--region", default="-37.5,-33.0,358.5,3.5",
 a = ap.parse_args()
 os.makedirs(a.fig, exist_ok=True)
 
-INK, INK2, MUTED, GRID = "#0b0b0b", "#52514e", "#898781", "#e1e0d9"
-DEPTH_COLORS = ["#86b6ef", "#3987e5", "#1c5cab", "#0d366b"]  # ordinal blue ramp
-OLDER, YOUNGER = "#eb6834", "#2a78d6"
+from mcgraph.style import INK, INK2, MUTED, GRID, YOUNGER, DEPTH_COLORS, OVERLAP_EDGE
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "text.color": INK,
                      "axes.edgecolor": MUTED, "axes.labelcolor": INK2,
                      "xtick.color": MUTED, "ytick.color": MUTED})
@@ -115,13 +113,13 @@ for (n, r), xc, yc in zip(sel.iterrows(), X, Y):
     ax.add_patch(Circle((xc, yc), r.D_km / 2, fill=False, lw=1.0, ec=DEPTH_COLORS[d]))
 pos = {n: (xc, yc) for n, xc, yc in zip(sel.index, X, Y)}
 for r in ee.itertuples():
-    col = INK if r.method == "containment" else OLDER
+    col = INK if r.method == "containment" else OVERLAP_EDGE
     ax.add_patch(FancyArrowPatch(pos[r.older], pos[r.younger], arrowstyle="-|>", mutation_scale=7,
                                  lw=0.7, color=col, alpha=0.9, shrinkA=0, shrinkB=1.5))
 ax.set_xlim(x0, x1); ax.set_ylim(y0, y1); ax.set_aspect("equal")
 ax.set_xlabel(f"km east of {clon % 360:.1f}°E"); ax.set_ylabel(f"km north of {clat:.1f}°")
 handles = [Line2D([], [], color=INK, lw=1, label="containment (geometric)"),
-           Line2D([], [], color=OLDER, lw=1, label="rim overlap (rim-arc / topography test)")]
+           Line2D([], [], color=OVERLAP_EDGE, lw=1, label="rim overlap (rim-arc / topography test)")]
 handles += [Line2D([], [], marker="o", ls="", mfc="none", mec=DEPTH_COLORS[i], markersize=7,
                    label=f"depth {i}{'+' if i == 3 else ''}") for i in range(4)]
 ax.legend(handles=handles, loc="lower left", fontsize=7.5, framealpha=0.9)
@@ -148,7 +146,7 @@ fig, ax = plt.subplots(figsize=(8.5, 3.8), dpi=150)
 yv = np.arange(len(rows))[::-1]
 for y_ in yv:
     ax.axhline(y_, color=GRID, lw=0.8, zorder=0)
-ax.scatter([r[1] * 100 for r in rows], yv, s=46, color="#2a78d6", zorder=3)
+ax.scatter([r[1] * 100 for r in rows], yv, s=46, color=YOUNGER, zorder=3)
 for y_, r in zip(yv, rows):
     ax.text(r[1] * 100 + 1.2, y_ + 0.18, f"{r[1]*100:.1f}%  (n={r[2]:,})", va="bottom", fontsize=7.5, color=INK2)
 ax.axvline(q * 100, color=MUTED, lw=1, ls=(0, (3, 3)), zorder=1)

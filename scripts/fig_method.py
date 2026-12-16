@@ -8,6 +8,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from mcgraph.dem import MolaDEM, PPD
 from mcgraph.evidence import rim_profiles
 from mcgraph.catalog import R_MARS_KM
+from mcgraph.style import OLDER as OLD, YOUNGER as YOUNG, INK2, MUTED
 
 # python fig_method.py WORK OUT.png [BIG_ID SMALL_ID] [THEMIS_CUTOUT.npz]
 work, out_png = sys.argv[1], sys.argv[2]
@@ -18,7 +19,6 @@ df = pd.read_parquet(os.path.join(work, "catalog.parquet"))
 dem = MolaDEM(os.path.join(work, "mola128_global.i2"))
 b = int(df.index[df.CRATER_ID == big_id][0]); s = int(df.index[df.CRATER_ID == small_id][0])
 prof = rim_profiles(df, [b, s], dem)
-OLD, YOUNG, INK2, MUTED = "#e0612e", "#2a78d6", "#52514e", "#898781"
 kpd = R_MARS_KM * np.pi / 180
 
 def inside(k, m, thr):

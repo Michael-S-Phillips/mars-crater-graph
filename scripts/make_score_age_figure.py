@@ -63,8 +63,7 @@ for c in ("tau", "lo", "hi"):
 T.to_csv(os.path.join(a.out, "score_stacked_ages.csv"), index=False)
 print(T[["group", "lo_score", "n", "k", "T_tau", "T_lo", "T_hi", "median_D_km"]].round(3).to_string())
 
-INK, INK2, MUTED, GRID, BLUE = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#2a78d6"
-DEG = {1: "#0d366b", 2: "#1c5cab", 3: "#3987e5", 4: "#86b6ef"}
+from mcgraph.style import INK, INK2, MUTED, GRID, YOUNGER, DEG_COLORS as DEG
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": MUTED,
                      "axes.labelcolor": INK2, "xtick.color": MUTED, "ytick.color": MUTED,
                      "axes.spines.top": False, "axes.spines.right": False})
@@ -74,11 +73,11 @@ S = T[T.group == "score"]
 x = (S.lo_score + S.hi_score).to_numpy() / 2
 for xx, row in zip(x, S.itertuples()):
     if row.k == 0:
-        ax.annotate("", (xx, row.T_hi - 0.12), (xx, row.T_hi), arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=1.5))
-        ax.plot(xx, row.T_hi, "_", color=BLUE, ms=10, mew=2)
+        ax.annotate("", (xx, row.T_hi - 0.12), (xx, row.T_hi), arrowprops=dict(arrowstyle="-|>", color=YOUNGER, lw=1.5))
+        ax.plot(xx, row.T_hi, "_", color=YOUNGER, ms=10, mew=2)
         continue
-    ax.plot([xx, xx], [max(row.T_lo, 2.5), row.T_hi], color=BLUE, lw=1.5, clip_on=True)
-    ax.plot(xx, row.T_tau, "o", color=BLUE, ms=6, mec="white", mew=1)
+    ax.plot([xx, xx], [max(row.T_lo, 2.5), row.T_hi], color=YOUNGER, lw=1.5, clip_on=True)
+    ax.plot(xx, row.T_tau, "o", color=YOUNGER, ms=6, mec="white", mew=1)
 ax.text(x[-1], S.T_hi.iloc[-1] - 0.16, "no craters ≥3 km\n(95% upper limit)", fontsize=7, color=INK2, ha="center", va="top")
 for c in (1, 2, 3, 4):
     row = T[T.group == f"class{c}"].iloc[0]
@@ -88,7 +87,7 @@ ax.set_xlim(0, 1); ax.set_ylim(2.5, 3.9)
 ax.set_xlabel("Rim degradation score (0 = most degraded, 1 = freshest)")
 ax.set_ylabel("Stacked interior model age (Ga)")
 ax.set_title("a  Interior age by degradation score", loc="left", fontsize=9.5, color=INK)
-ax.plot([], [], "o", color=BLUE, label="score bins of 0.1 (95% bootstrap interval)")
+ax.plot([], [], "o", color=YOUNGER, label="score bins of 0.1 (95% bootstrap interval)")
 ax.plot([], [], "s", color=MUTED, label="Robbins rim classes, at their mean score")
 ax.legend(fontsize=7, frameon=False, loc="lower left")
 
