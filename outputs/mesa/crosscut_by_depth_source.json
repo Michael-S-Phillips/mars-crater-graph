@@ -1,0 +1,308 @@
+{
+ "D>=3": {
+  "mesa": {
+   "all": {
+    "n": 5060,
+    "k": 3778,
+    "frac": 0.7466
+   },
+   "arc_only": {
+    "n": 4177,
+    "k": 3024,
+    "frac": 0.724
+   },
+   "clear_floor": {
+    "n": 3881,
+    "k": 2832,
+    "frac": 0.7297
+   },
+   "arc_only_clear_floor": {
+    "n": 3393,
+    "k": 2421,
+    "frac": 0.7135
+   }
+  }
+ },
+ "D>=5": {
+  "same_pairs": {
+   "robbins_mola": {
+    "all": {
+     "n": 3060,
+     "k": 2471,
+     "frac": 0.8075
+    },
+    "arc_only": {
+     "n": 2322,
+     "k": 1825,
+     "frac": 0.786
+    },
+    "clear_floor": {
+     "n": 2178,
+     "k": 1707,
+     "frac": 0.7837
+    }
+   },
+   "mola_this_method": {
+    "all": {
+     "n": 3060,
+     "k": 2327,
+     "frac": 0.7605
+    },
+    "arc_only": {
+     "n": 2322,
+     "k": 1711,
+     "frac": 0.7369
+    },
+    "clear_floor": {
+     "n": 2178,
+     "k": 1619,
+     "frac": 0.7433
+    }
+   },
+   "mesa_fitted_center": {
+    "all": {
+     "n": 3060,
+     "k": 2401,
+     "frac": 0.7846
+    },
+    "arc_only": {
+     "n": 2322,
+     "k": 1769,
+     "frac": 0.7618
+    },
+    "clear_floor": {
+     "n": 2178,
+     "k": 1689,
+     "frac": 0.7755
+    }
+   },
+   "mesa_catalog_center": {
+    "all": {
+     "n": 3060,
+     "k": 2425,
+     "frac": 0.7925
+    },
+    "arc_only": {
+     "n": 2322,
+     "k": 1792,
+     "frac": 0.7717
+    },
+    "clear_floor": {
+     "n": 2178,
+     "k": 1696,
+     "frac": 0.7787
+    }
+   }
+  },
+  "mesa": {
+   "all": {
+    "n": 3639,
+    "k": 2818,
+    "frac": 0.7744
+   },
+   "arc_only": {
+    "n": 2818,
+    "k": 2117,
+    "frac": 0.7512
+   },
+   "clear_floor": {
+    "n": 2599,
+    "k": 1985,
+    "frac": 0.7638
+   },
+   "arc_only_clear_floor": {
+    "n": 2152,
+    "k": 1607,
+    "frac": 0.7467
+   }
+  }
+ },
+ "D>=8": {
+  "same_pairs": {
+   "robbins_mola": {
+    "all": {
+     "n": 2284,
+     "k": 1868,
+     "frac": 0.8179
+    },
+    "arc_only": {
+     "n": 1625,
+     "k": 1292,
+     "frac": 0.7951
+    },
+    "clear_floor": {
+     "n": 1502,
+     "k": 1191,
+     "frac": 0.7929
+    }
+   },
+   "mola_this_method": {
+    "all": {
+     "n": 2284,
+     "k": 1765,
+     "frac": 0.7728
+    },
+    "arc_only": {
+     "n": 1625,
+     "k": 1213,
+     "frac": 0.7465
+    },
+    "clear_floor": {
+     "n": 1502,
+     "k": 1140,
+     "frac": 0.759
+    }
+   },
+   "mesa_fitted_center": {
+    "all": {
+     "n": 2284,
+     "k": 1801,
+     "frac": 0.7885
+    },
+    "arc_only": {
+     "n": 1625,
+     "k": 1239,
+     "frac": 0.7625
+    },
+    "clear_floor": {
+     "n": 1502,
+     "k": 1173,
+     "frac": 0.781
+    }
+   },
+   "mesa_catalog_center": {
+    "all": {
+     "n": 2284,
+     "k": 1828,
+     "frac": 0.8004
+    },
+    "arc_only": {
+     "n": 1625,
+     "k": 1265,
+     "frac": 0.7785
+    },
+    "clear_floor": {
+     "n": 1502,
+     "k": 1183,
+     "frac": 0.7876
+    }
+   }
+  },
+  "mesa": {
+   "all": {
+    "n": 2632,
+    "k": 2067,
+    "frac": 0.7853
+   },
+   "arc_only": {
+    "n": 1906,
+    "k": 1450,
+    "frac": 0.7608
+   },
+   "clear_floor": {
+    "n": 1746,
+    "k": 1359,
+    "frac": 0.7784
+   },
+   "arc_only_clear_floor": {
+    "n": 1366,
+    "k": 1040,
+    "frac": 0.7613
+   }
+  }
+ },
+ "D>=10": {
+  "same_pairs": {
+   "robbins_mola": {
+    "all": {
+     "n": 1928,
+     "k": 1596,
+     "frac": 0.8278
+    },
+    "arc_only": {
+     "n": 1339,
+     "k": 1072,
+     "frac": 0.8006
+    },
+    "clear_floor": {
+     "n": 1216,
+     "k": 983,
+     "frac": 0.8084
+    }
+   },
+   "mola_this_method": {
+    "all": {
+     "n": 1928,
+     "k": 1516,
+     "frac": 0.7863
+    },
+    "arc_only": {
+     "n": 1339,
+     "k": 1012,
+     "frac": 0.7558
+    },
+    "clear_floor": {
+     "n": 1216,
+     "k": 946,
+     "frac": 0.778
+    }
+   },
+   "mesa_fitted_center": {
+    "all": {
+     "n": 1928,
+     "k": 1536,
+     "frac": 0.7967
+    },
+    "arc_only": {
+     "n": 1339,
+     "k": 1027,
+     "frac": 0.767
+    },
+    "clear_floor": {
+     "n": 1216,
+     "k": 964,
+     "frac": 0.7928
+    }
+   },
+   "mesa_catalog_center": {
+    "all": {
+     "n": 1928,
+     "k": 1562,
+     "frac": 0.8102
+    },
+    "arc_only": {
+     "n": 1339,
+     "k": 1050,
+     "frac": 0.7842
+    },
+    "clear_floor": {
+     "n": 1216,
+     "k": 974,
+     "frac": 0.801
+    }
+   }
+  },
+  "mesa": {
+   "all": {
+    "n": 2190,
+    "k": 1737,
+    "frac": 0.7932
+   },
+   "arc_only": {
+    "n": 1546,
+    "k": 1183,
+    "frac": 0.7652
+   },
+   "clear_floor": {
+    "n": 1395,
+    "k": 1101,
+    "frac": 0.7892
+   },
+   "arc_only_clear_floor": {
+    "n": 1065,
+    "k": 817,
+    "frac": 0.7671
+   }
+  }
+ }
+}

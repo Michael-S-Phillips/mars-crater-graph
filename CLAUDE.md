@@ -10,6 +10,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 The base Anaconda Python (`~/anaconda3/bin/python3`) cannot import scipy (missing `libgfortran.5.dylib`). The `sentinel` conda env runs the tests but has no `pyarrow`, so pipeline steps that read or write parquet need an env with everything in `requirements.txt`. `rasterio` is optional (`GeoTiffDEM` and the chip-extraction scripts only).
 
+`~/anaconda3/envs/earth-engine/bin/python` has `pyarrow`, `rasterio`, and `geopandas`; it ran `build_graph.py`, `validate.py`, the degradation fits, and all the MESA scripts. Set `OMP_NUM_THREADS=1` when a script starts several processes.
+
 ## Commands
 
 Tests are plain functions run as a script (pytest is not required):
@@ -29,7 +31,17 @@ The full pipeline is in the README under "Running the pipeline". It runs in orde
 - `mcgraph/evidence.py` orients `overlap` pairs. **Vote sign convention: +1 = the smaller crater is younger, −1 = the larger crater is younger, 0 = undecided.** E1 = MOLA rim-prominence continuity (`topo_*`), E2 = `ARC_IMG` rim-arc completeness (`arc_*`). E3 = `DEG_RIM` degradation is used only for validation and must never orient edges. `combine()` merges the votes and sets the confidence.
 - `mcgraph/graph.py`: **edges point older → younger.** `edge_table(pairs, min_conf)` filters by confidence (`high` > `medium` > `low`). The default is `medium`, which excludes topography-only edges (`low`), possible basin rings, and near-concentric duplicates. It also computes `break_cycles`, node metrics (`depth`, `height`, transitive counts, components), and the Hasse diagram (transitive reduction).
 - Node indices are row positions in the catalog. Public outputs are also keyed by Robbins `CRATER_ID`; keep both columns when changing exports.
+- `mcgraph/mesa.py` (`MesaDEM`) reads MESA v1, the 18 m global DEM predicted from CTX images, by streaming tiles from the remote GeoTIFF into a cache in `work/mesa/tiles/`. Level L has 18·2^L m pixels. `mcgraph/depth.py` recenters craters and measures depths on any DEM.
 - `mcgraph/units.py`: host geologic units are attributes only, never edges (see README "Limitations").
+
+### MESA and secondary-crater analyses
+
+These are separate from the published results. They write only to `outputs/mesa/`, `outputs/secondaries/`, and `figures/mesa/`, and each output folder has a `SUMMARY.md`.
+
+- Use MESA only for craters ≥3 km. Smaller craters are too shallow in it (`outputs/mesa/VALIDATION.md`).
+- MESA rims sit 0.21 km west and 0.17 km south of the catalog centers. `scripts/mesa/run_evidence_mesa.py` applies this offset by default (`--centers offset`).
+- Order for the MESA rerun: `run_evidence_mesa.py` → `build_graph.py` and `validate.py` with `--out outputs/mesa` → `measure_depths.py` → `fresh_envelope.py`, `compare_graph.py`, `compare_crosscut.py`, `make_mesa_figures.py`. The evidence step saves its progress in `work/mesa/run/` and resumes if stopped; delete the `e1_*parts` folders there after changing the test.
+- `sim_score_fit.py` and `kite_crosscut_test.py` take `--depths` and `--d0c` for other depth tables and fresh-depth envelopes. Their defaults reproduce the published results.
 
 ### Explorer build
 
