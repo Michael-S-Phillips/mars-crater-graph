@@ -54,6 +54,23 @@ Numbers first; suggested text is at the end. Section and table numbers follow th
 - Groups are small (26–61 younger interior-bins, median 4 craters), and reversed pairs are selected for high younger counts, so treat this as supporting evidence only.
 - The script uses great-circle distances on the spherical cap. Against craterstats on four interiors it gave −4.74 vs −3.72 (407 craters), −2.43 vs −2.64 (78), −0.89 vs −0.97 (19), and 0.57 vs 0.68 (3). The largest interior differs by 1.0; I have not traced why.
 
+**Which pairs are reversed, and why (CTX check).** 77 pairs are reversed by their 1–2 km craters at p < 0.1 and not by larger craters; one more is also reversed by craters ≥2 km. 3,180 of 3,835 pairs can be tested.
+
+- **Half or more of these reversals may be counting noise.** Noise alone would give 39 if every older interior were 1.62 times denser (the ratio with all craters), 58 at 1.36 times (without flagged secondaries), and 117 at equal densities. The 16% is a fitted population fraction that already allows for noise; a list of reversed pairs is not a list of resurfaced craters.
+- **No measurement shows extra fill in the older craters.** Their MESA relative depth is 0.27, against 0.25 in 77 controls matched on edge type and approximately on size (p = 0.67), and the floor classes do not differ.
+- **The younger craters differ more.** In reversed pairs they are more degraded (relative depth 0.25 against 0.57; rim and floor class p ≤ 0.0001) and smaller (median 24 against 44 km), and 29% of their 1–2 km craters are flagged secondaries, against 17% in controls (p = 0.008).
+- **Images.** I viewed 80 pairs (40 reversed, 40 control) on CTX without the group labels and recorded calls before matching them:
+
+| Call | Reversed | Control | Fisher p |
+| --- | --- | --- | --- |
+| Smooth, filled floor across most of the older crater | 22 of 40 | 12 of 40 | 0.04 |
+| Same, older craters <200 km only | 20 of 36 | 10 of 23 | 0.43 |
+| Chain or cluster of similar small craters in the younger crater | 7 of 40 | 0 of 40 | 0.01 |
+| Same, younger craters <30 km only | 6 of 27 | 0 of 5 | not testable |
+
+  The controls include more large basins and fewer small younger craters, so both differences are partly or wholly effects of size. Clusters are visible in some reversed pairs; neither fill nor clusters accounts for most of them.
+- **Limits.** These are one pass by Claude at 0.01–0.7 km per pixel, not expert mapping. The groups were selected on the counts themselves. Files: `reversed_pairs.csv`, `reversed_ctx_calls.csv`, `reversed_chance.json`.
+
 **Chain links (Section 6.3).** Of 15,686 rim-overlap edges, 2,542 join two craters <3 km, and 1,782 of those touch a flagged secondary.
 
 - 241 of the 2,542 lie in linear groups (candidate chains): 321 of 629 groups of three or more are linear, against 209 expected by chance.

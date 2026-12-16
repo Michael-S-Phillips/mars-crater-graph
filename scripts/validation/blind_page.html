@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Blind crater check</title>
+<meta name="claude:search" content="Image review form for judging which of two overlapping Martian craters formed later. Shows one satellite image at a time with two outlined craters, A and B, and records a choice, a confidence, and a note. Dark, full-screen image viewer with large buttons and keyboard shortcuts.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#17181a;--pan:#222427;--ink:#f1efec;--dim:#b3afa9;--line:#3b3e42;--a:#4fd3e8;--b:#ff9bd2}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1180px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
+h1{font-size:30px;line-height:1.1;font-weight:600;margin:0 0 6px}p{margin:0 0 10px}small,.dim{color:var(--dim);font-size:14px}
+#v{position:relative;aspect-ratio:1;background:#000;overflow:hidden;max-height:calc(100vh - 32px);margin-inline:auto;width:min(100%,calc(100vh - 32px))}
+#v img,#v svg{position:absolute;inset:0;width:100%;height:100%}svg circle{fill:none;stroke-width:1.6;stroke-dasharray:7 6}svg text{font:600 26px "Hanken Grotesk",sans-serif;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#000;stroke-width:5px}
+button{font:inherit;min-height:46px;border:1px solid var(--line);background:var(--pan);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer}button:disabled{opacity:.45;cursor:default}button:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:#17181a;border-color:var(--ink);font-weight:600}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.two button{min-height:58px;font-size:18px}.full{width:100%;margin-bottom:8px}
+h2{font-size:17px;margin:16px 0 8px;font-weight:600}textarea{width:100%;min-height:60px;font:inherit;background:var(--pan);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+#bar{height:8px;background:var(--pan);margin:8px 0}#bar i{display:block;height:100%;background:var(--ink);width:0}details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-weight:600}li{margin-bottom:6px}ul{padding-left:20px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);gap:14px;padding:10px}h1{font-size:24px}}
+</style></head><body><main>
+<div id="v"><img id="im" alt="CTX image of two craters"><svg id="sv" viewBox="0 0 1000 1000"></svg></div>
+<section><h1>Which crater formed later?</h1><p id="pos" class="dim" aria-live="polite">Loading…</p><div id="bar"><i></i></div>
+<div class="two"><button id="cA" data-c="A">A is younger</button><button id="cB" data-c="B">B is younger</button></div><button class="full" id="cX" data-c="?">Can't tell</button>
+<h2>How sure are you?</h2><div class="two"><button id="kh" data-k="high">Sure</button><button id="kl" data-k="low">Leaning</button></div>
+<button class="full" id="bad" aria-pressed="false">Circles don't match the craters</button>
+<textarea id="note" placeholder="Note (optional)" aria-label="Note"></textarea>
+<div class="two" style="margin-top:8px"><button id="prev">Back</button><button id="next">Next</button></div><div class="two"><button id="circ" aria-pressed="true">Circles shown</button><button id="zoom" aria-pressed="false">Close-up</button></div>
+<p id="st" class="dim" role="status"></p>
+<details open><summary>How to judge</summary><ul><li>The younger crater's rim is unbroken where the two meet. The older rim is cut or buried there.</li><li>A crater inside another is younger if it sits on the floor or wall, and older if the outer crater's deposits cover it.</li><li>Hide the circles to see the rims. They mark cataloged positions and can be off by a few hundred meters.</li><li>Sunlight usually comes from the left, so left walls are dark.</li><li>Use "Can't tell" freely. A freshness difference alone is not enough.</li></ul><p class="dim">Keys: A, B, X for can't tell, S sure, L leaning, C circles, Z close-up, arrow keys to move.</p></details>
+<details><summary>Saving and copying</summary><p class="dim" id="sv2">Each choice is saved as you make it. You can stop at any point, because the order is random.</p><button class="full" id="copy">Copy my answers as CSV</button></details>
+<p class="dim" style="margin-top:14px">Images: NASA/JPL/MSSS/The Murray Lab, via Esri.</p></section></main>
+<script>{const $=i=>document.getElementById(i);let T=[],R={},i=0,show=true,zm=false,db=null,me="local",noteT=0,ready=false;const LS="blind-crater-v1";
+const num=()=>Object.values(R).filter(r=>r.choice).length,pr=(e,v)=>e.setAttribute("aria-pressed",!!v);
+const PK={},pack=n=>PK[n]||(PK[n]=fetch("pack"+String(n).padStart(2,"0")+".json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete PK[n];throw e}));let moved=false;
+function draw(){const t=T[i];if(!t)return;const r=R[t.id]||{};const z=zm&&t.kmz?"z":"";{const w=t.id+z,im=$("im");im.dataset.w=w;im.style.visibility="hidden";pack(t.p).then(k=>{if(im.dataset.w==w){im.src=k[w];im.style.visibility=""}},()=>{if(im.dataset.w==w)$("st").textContent="This image did not load. Move to another image and back to try again."})}$("zoom").disabled=!t.kmz;pr($("zoom"),z);$("zoom").textContent=t.kmz?(z?"Whole pair":"Close-up"):"No close-up";
+$("sv").innerHTML=show?["A","B"].map(L=>{const[x,y,q]=t[L+z].map(v=>v*1000),o=t[(L=="A"?"B":"A")+z].map(v=>v*1000);let dx=x-o[0],dy=y-o[1];const d=Math.hypot(dx,dy)||1,k=Math.min(q*.62,q);let tx=x+dx/d*k,ty=y+dy/d*k;tx=Math.max(30,Math.min(970,tx));ty=Math.max(30,Math.min(970,ty));const c=L=="A"?"var(--a)":"var(--b)";return`<circle cx="${x}" cy="${y}" r="${q}" style="stroke:${c}"/><text x="${tx}" y="${ty}" style="fill:${c}">${L}</text>`}).join(""):"";
+$("pos").textContent=`Image ${i+1} of ${T.length}, ${t["km"+z]} km across. ${num()} answered.`;document.querySelector("#bar i").style.width=100*num()/T.length+"%";
+for(const b of document.querySelectorAll("[data-c]"))pr(b,r.choice==b.dataset.c);for(const b of document.querySelectorAll("[data-k]"))pr(b,r.conf==b.dataset.k);pr($("bad"),r.bad);$("note").value=r.note||"";pr($("circ"),show);$("circ").textContent=show?"Circles shown":"Circles hidden";
+if(T[i+3])pack(T[i+3].p).catch(()=>{})}
+let q=Promise.resolve();function save(){const id=T[i].id,r={...R[id],item:id,at:new Date().toISOString()};R[id]=r;try{localStorage.setItem(LS,JSON.stringify(R))}catch{}
+if(db){$("st").textContent="Saving…";q=q.then(()=>db.doc(`ratings/${me}/items/${id}`).set(r)).then(()=>$("st").textContent="Saved",()=>$("st").textContent="Not saved online. Your answers are kept in this browser; copy them as CSV when you finish.")}else $("st").textContent=ready?"Saved in this browser only. Copy your answers as CSV when you finish.":"Saved";}
+function set(o){if(!T[i])return;R[T[i].id]={...R[T[i].id],...o};save();draw()}
+function go(d){moved=true;flush();i=Math.max(0,Math.min(T.length-1,i+d));zm=false;draw()}function flush(){if(noteT){clearTimeout(noteT);noteT=0;save()}}
+for(const b of document.querySelectorAll("[data-c]"))b.onclick=()=>set({choice:b.dataset.c});for(const b of document.querySelectorAll("[data-k]"))b.onclick=()=>set({conf:b.dataset.k});
+$("bad").onclick=()=>set({bad:!(R[T[i].id]||{}).bad});$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);$("zoom").onclick=()=>{zm=!zm;draw()};$("circ").onclick=()=>{show=!show;draw()};
+$("note").oninput=e=>{R[T[i].id]={...R[T[i].id],note:e.target.value};clearTimeout(noteT);noteT=setTimeout(()=>{noteT=0;save()},700)};
+$("copy").onclick=async()=>{const c=v=>'"'+String(v??"").replace(/"/g,'""')+'"',s="item,choice,conf,bad,note\n"+T.filter(t=>R[t.id]).map(t=>{const r=R[t.id];return[t.id,r.choice,r.conf,r.bad?1:0,r.note].map(c).join()}).join("\n");try{await navigator.clipboard.writeText(s);$("copy").textContent="Copied "+num()+" answers"}catch{$("copy").textContent="Copy failed"}};
+addEventListener("keydown",e=>{if(e.target.id=="note"||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase(),m={a:()=>set({choice:"A"}),b:()=>set({choice:"B"}),x:()=>set({choice:"?"}),s:()=>set({conf:"high"}),l:()=>set({conf:"low"}),c:()=>$("circ").click(),z:()=>$("zoom").click(),arrowright:()=>go(1),arrowleft:()=>go(-1)}[k];if(m){e.preventDefault();m()}});
+const start=()=>{const u=T.findIndex(t=>!(R[t.id]||{}).choice);i=u<0?0:u;draw()};
+(async()=>{try{R=JSON.parse(localStorage.getItem(LS))||{}}catch{}T=await(await fetch("items.json")).json();start();
+const u=self.claude?.use;if(u){const[d,w]=await Promise.all([claude.use("db"),claude.use("user")]);if(d&&w){try{me=await w.id();const s=await d.collection(`ratings/${me}/items`).get(),on={};s.docs.forEach(x=>{const r=x.data();on[r.item]={...r}});const local=R;R={...local,...on};for(const k in local)if((local[k].at||"")>(on[k]?.at||""))R[k]=local[k];db=d;if(num()&&!moved&&!$("note").matches(":focus"))start();else draw();for(const k in R)if((R[k].at||"")>(on[k]?.at||""))await d.doc(`ratings/${me}/items/${k}`).set(R[k])}catch(e){db=null}}}ready=true})().catch(()=>$("pos").textContent="The images did not load. Reload the page.")}
+</script></body></html>

@@ -1,0 +1,17 @@
+{
+ "reversed": 77,
+ "ordered": 110,
+ "testable": 3180,
+ "expected_by_chance_ratio_1.0": {
+  "reversed": 116.9,
+  "ordered": 33.1
+ },
+ "expected_by_chance_ratio_1.36": {
+  "reversed": 57.6,
+  "ordered": 78.8
+ },
+ "expected_by_chance_ratio_1.62": {
+  "reversed": 39.3,
+  "ordered": 115.1
+ }
+}
