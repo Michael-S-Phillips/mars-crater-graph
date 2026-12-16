@@ -115,6 +115,11 @@ def test_mesa_reader():
         for la, lo in ((0.0, 10.0), (45.03, 179.98), (-30.0, 180.02), (70.0, 350.0)):  # includes the seam
             for L in (0, 1):
                 assert abs(float(dem.sample([la], [lo], level=L)[0]) - q(la, lo)) < 0.3, (la, lo, L)
+        rng = np.random.default_rng(0)                             # sparse samples: _pick matches the window path
+        la, lo = rng.uniform(-89, 89, 40), rng.uniform(-180, 180, 40)
+        a = dem.sample(la, lo, level=0)                            # 1800 x 3600 window, so this uses _pick
+        b = np.array([dem.sample([u], [v], level=0)[0] for u, v in zip(la, lo)])
+        assert np.allclose(a, b, atol=0.05, equal_nan=True)
         assert np.isnan(dem.sample([lat[902]], [lon[102]])[0])      # nodata
         assert np.isnan(dem.sample([lat[205]], [lon[305]])[0])      # MOLA fill masked by default
         g, x, y = dem.grid(45.0, 180.0, 200.0, level=0)

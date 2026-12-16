@@ -13,7 +13,7 @@ Writes RUNDIR/crater_fits.parquet, pairs_e1_all.parquet (votes with no size limi
 catalog and fitted centers) and pairs_evidence.parquet, which build_graph.py and
 validate.py read with --work RUNDIR.
 """
-import argparse, os, sys, time
+import argparse, os, pickle, sys, time
 import numpy as np
 import pandas as pd
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
@@ -100,12 +100,21 @@ if __name__ == "__main__":
     t0 = time.time()
     o = np.lexsort(((c.lon.to_numpy() + 180) % 360, c.lat.to_numpy() // 0.62))    # bands of tile rows, then longitude: each tile is read about once
     jobs = list(zip(nodes[o], c.lat.to_numpy()[o], c.lon.to_numpy()[o], c.D_km.to_numpy()[o]))
+    # saved every 2,000 craters, so a stopped run resumes
+    parts = os.path.join(a.rundir, "e1_parts"); os.makedirs(parts, exist_ok=True)
+    res = []
     with ProcessPoolExecutor(a.jobs) as ex:
-        res = []
-        for q in ex.map(one, jobs, chunksize=40):
-            res.append(q)
-            if len(res) % 5000 == 0:
-                print(f"  {len(res)}/{len(jobs)} craters, {time.time() - t0:.0f}s", flush=True)
+        for k in range(0, len(jobs), 2000):
+            f = os.path.join(parts, f"{k:06d}.pkl")
+            if os.path.exists(f):
+                with open(f, "rb") as fh:
+                    res += pickle.load(fh)
+                continue
+            q = list(ex.map(one, jobs[k:k + 2000], chunksize=20))
+            with open(f + ".tmp", "wb") as fh:
+                pickle.dump(q, fh)
+            os.replace(f + ".tmp", f); res += q
+            print(f"  {len(res)}/{len(jobs)} craters, {time.time() - t0:.0f}s", flush=True)
     fits = pd.DataFrame([r[1] for r in res], index=pd.Index([r[0] for r in res], name="node")).sort_index()
     fits.to_parquet(os.path.join(a.rundir, "crater_fits.parquet"))
     print(f"{len(fits)} craters, fit ok {fits.fit_ok.fillna(False).mean():.3f} ({time.time() - t0:.0f}s)", flush=True)

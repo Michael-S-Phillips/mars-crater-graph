@@ -187,14 +187,34 @@ class MesaDEM:
         r = np.clip(r, 0, h - 1.001)
         r0, c0 = np.floor(r).astype(np.int64), np.floor(c).astype(np.int64)
         fr, fc = (r - r0).astype(np.float32), (c - c0).astype(np.float32)
-        z, top = self.window(level, int(r0.min()), int(r0.max()) + 2, int(c0.min()), int(c0.max()) + 2)
-        z = np.where(z <= -9000, np.nan, z)
+        rows, cols = (int(r0.min()), int(r0.max()) + 2), (int(c0.min()), int(c0.max()) + 2)
+        if (rows[1] - rows[0]) * (cols[1] - cols[0]) > max(16 * r0.size, 4_000_000):
+            # sparse samples in a huge window (large craters, or windows near a pole that span
+            # all longitudes): pick pixels tile by tile and never build the window
+            get = lambda which: [self._pick(which, level, r0 + dr, c0 + dc) for dr in (0, 1) for dc in (0, 1)]
+        else:
+            def get(which):
+                v, top = self.window(level, *rows, *cols, which)
+                i, j = r0 - top, c0 - cols[0]
+                return [v[i + dr, j + dc] for dr in (0, 1) for dc in (0, 1)]
+        q = [np.where(v <= -9000, np.nan, v) for v in get("dem")]
         if self.mask_path and self.max_fill < 3:
-            m, _ = self.window(level, int(r0.min()), int(r0.max()) + 2, int(c0.min()), int(c0.max()) + 2, "mask")
-            z = np.where(m > self.max_fill, np.nan, z)
-        i, j = r0 - top, c0 - int(c0.min())
-        return ((1 - fr) * ((1 - fc) * z[i, j] + fc * z[i, j + 1])
-                + fr * ((1 - fc) * z[i + 1, j] + fc * z[i + 1, j + 1]))
+            q = [np.where(m > self.max_fill, np.nan, v) for v, m in zip(q, get("mask"))]
+        return (1 - fr) * ((1 - fc) * q[0] + fc * q[1]) + fr * ((1 - fc) * q[2] + fc * q[3])
+
+    def _pick(self, which, level, r, c):
+        """Pixel values at integer rows and columns (any shape), reading one tile at a time."""
+        h, w = self.shape(level)
+        shape = np.shape(r); r, c = np.clip(r, 0, h - 1).ravel(), (c % w).ravel()
+        nt = -(-w // TILE)
+        key = r // TILE * nt + c // TILE
+        o = np.argsort(key, kind="stable")
+        cut = np.flatnonzero(np.diff(key[o])) + 1
+        out = np.empty(len(r), np.float32 if which == "dem" else np.uint8)
+        for g in np.split(o, cut):
+            i, j = divmod(int(key[g[0]]), nt)
+            out[g] = self._tile(which, level, i, j)[r[g] - i * TILE, c[g] - j * TILE]
+        return out.reshape(shape)
 
     def grid(self, lat0, lon0, D_km, k=2.0, n_across=80, level=None):
         """Elevations out to k radii on an azimuthal-equidistant grid centered on the crater.
