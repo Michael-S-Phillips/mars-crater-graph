@@ -28,6 +28,8 @@ ap.add_argument("--work", required=True); ap.add_argument("--graph", required=Tr
 ap.add_argument("--min-small-km", type=float, default=3.0)
 ap.add_argument("--jobs", type=int, default=12); ap.add_argument("--fetch-threads", type=int, default=24)
 ap.add_argument("--no-fetch", action="store_true")
+ap.add_argument("--centers", choices=["offset", "catalog", "fitted"], default="offset", help="crater centers for the votes that enter pairs_evidence")
+ap.add_argument("--offset-km", default="-0.21,-0.17", help="east, north shift of every catalog center; the median rim shift of class 3-4 craters 3-20 km")
 a = ap.parse_args()
 KW = dict(mask_path=os.path.join(a.work, "mesa", "mesa_mars_dem_18m_v1_mask.tif"), cache_dir=os.path.join(a.work, "mesa", "tiles"),
           local_l3=os.path.join(a.work, "mesa", "mesa_L3_144m_tiles.f4"))
@@ -88,6 +90,38 @@ def one(job):
     return node, rec, prof[0], prof[1]
 
 
+def one_offset(job):
+    """Rim profile about the catalog center moved by the constant registration offset."""
+    if "dem" not in S:
+        S["dem"] = MesaDEM(**KW, mem_tiles=60)
+    node, lat, lon, D = job
+    L = min(level_for(D, PX), 3); ex, ny = (float(v) * 1000 for v in a.offset_km.split(","))
+    la, lo = aeqd_to_latlon(lat, lon, ex, ny)
+    df = pd.DataFrame({"lat": [float(la)], "lon": [float(lo) % 360], "r_km": [D / 2]})
+    p = rim_profiles(df, [0], S["dem"].at_level(L), px_km=PIXEL_M * 2 ** L / 1000).get(0)
+    if p is not None:
+        g = np.isfinite(p["prom"]); p = {k: v[g] for k, v in p.items()}
+    return node, p
+
+
+def in_parts(fn, jobs, parts, t0):
+    """Map fn over jobs, saving every 2,000 results so a stopped run resumes."""
+    os.makedirs(parts, exist_ok=True); res = []
+    with ProcessPoolExecutor(a.jobs) as ex:
+        for k in range(0, len(jobs), 2000):
+            f = os.path.join(parts, f"{k:06d}.pkl")
+            if os.path.exists(f):
+                with open(f, "rb") as fh:
+                    res += pickle.load(fh)
+                continue
+            q = list(ex.map(fn, jobs[k:k + 2000], chunksize=20))
+            with open(f + ".tmp", "wb") as fh:
+                pickle.dump(q, fh)
+            os.replace(f + ".tmp", f); res += q
+            print(f"  {len(res)}/{len(jobs)} craters, {time.time() - t0:.0f}s", flush=True)
+    return res
+
+
 if __name__ == "__main__":
     os.makedirs(a.rundir, exist_ok=True)
     cat = pd.read_parquet(os.path.join(a.work, "catalog.parquet"))
@@ -100,21 +134,7 @@ if __name__ == "__main__":
     t0 = time.time()
     o = np.lexsort(((c.lon.to_numpy() + 180) % 360, c.lat.to_numpy() // 0.62))    # bands of tile rows, then longitude: each tile is read about once
     jobs = list(zip(nodes[o], c.lat.to_numpy()[o], c.lon.to_numpy()[o], c.D_km.to_numpy()[o]))
-    # saved every 2,000 craters, so a stopped run resumes
-    parts = os.path.join(a.rundir, "e1_parts"); os.makedirs(parts, exist_ok=True)
-    res = []
-    with ProcessPoolExecutor(a.jobs) as ex:
-        for k in range(0, len(jobs), 2000):
-            f = os.path.join(parts, f"{k:06d}.pkl")
-            if os.path.exists(f):
-                with open(f, "rb") as fh:
-                    res += pickle.load(fh)
-                continue
-            q = list(ex.map(one, jobs[k:k + 2000], chunksize=20))
-            with open(f + ".tmp", "wb") as fh:
-                pickle.dump(q, fh)
-            os.replace(f + ".tmp", f); res += q
-            print(f"  {len(res)}/{len(jobs)} craters, {time.time() - t0:.0f}s", flush=True)
+    res = in_parts(one, jobs, os.path.join(a.rundir, "e1_parts"), t0)
     fits = pd.DataFrame([r[1] for r in res], index=pd.Index([r[0] for r in res], name="node")).sort_index()
     fits.to_parquet(os.path.join(a.rundir, "crater_fits.parquet"))
     print(f"{len(fits)} craters, fit ok {fits.fit_ok.fillna(False).mean():.3f} ({time.time() - t0:.0f}s)", flush=True)
@@ -124,11 +144,16 @@ if __name__ == "__main__":
     moved.loc[ok, "lat"], moved.loc[ok, "lon"], moved.loc[ok, "r_km"] = fits.lat_fit[ok], fits.lon_fit[ok], fits.r_fit_km[ok]
     T0 = topo_test(ov, cat, P0, min_small_D_km=0.0)
     T1 = topo_test(ov, moved, P1, min_small_D_km=0.0)
+    P2 = {n: p for n, p in in_parts(one_offset, jobs, os.path.join(a.rundir, "e1_offset_parts"), t0) if p is not None}
+    off = cat[["lat", "lon", "r_km"]].copy()
+    ex, ny = (float(v) * 1000 for v in a.offset_km.split(","))
+    off["lat"], off["lon"] = aeqd_to_latlon(cat.lat.to_numpy(), cat.lon.to_numpy(), ex, ny); off["lon"] %= 360
+    T2 = topo_test(ov, off, P2, min_small_D_km=0.0)
     allv = ov[["big", "small", "r_big", "r_small", "arc_vote", "arc_score", "topo_vote", "P_big", "P_small", "deg_vote", "vote", "confidence"]].rename(
         columns={"topo_vote": "topo_mola", "P_big": "P_big_mola", "P_small": "P_small_mola", "vote": "vote_mola", "confidence": "confidence_mola"})
-    allv = allv.join(T0.add_suffix("_cat")).join(T1.add_suffix("_fit"))
+    allv = allv.join(T0.add_suffix("_cat")).join(T1.add_suffix("_fit")).join(T2.add_suffix("_off"))
     allv.to_parquet(os.path.join(a.rundir, "pairs_e1_all.parquet"))
-    t = T1.copy()
+    t = {"offset": T2, "catalog": T0, "fitted": T1}[a.centers].copy()
     small = 2 * ov.r_small < a.min_small_km
     t.loc[small, "topo_vote"] = 0; t.loc[small, "topo_conflict"] = False
     new = ov.drop(columns=[k for k in [*t.columns, "vote", "confidence", "method"] if k in ov.columns]).join(t)

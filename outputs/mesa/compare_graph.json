@@ -1,0 +1,990 @@
+{
+ "deg_ceiling_q": 0.8978,
+ "topo_by_size": [
+  {
+   "D_small_km": [
+    1,
+    2
+   ],
+   "pairs": 10896,
+   "mola": {
+    "decided": 0,
+    "vs_arc": {
+     "n": 0,
+     "agree": null,
+     "ci95": [
+      null,
+      null
+     ]
+    },
+    "vs_deg": {
+     "n": 0,
+     "agree": null,
+     "ci95": [
+      null,
+      null
+     ]
+    },
+    "implied_accuracy": null,
+    "topo_only": 0,
+    "topo_only_vs_deg": {
+     "n": 0,
+     "agree": null,
+     "ci95": [
+      null,
+      null
+     ]
+    },
+    "topo_only_implied": null
+   },
+   "mesa_catalog_centers": {
+    "decided": 128,
+    "vs_arc": {
+     "n": 82,
+     "agree": 0.6098,
+     "ci95": [
+      0.502,
+      0.708
+     ]
+    },
+    "vs_deg": {
+     "n": 0,
+     "agree": null,
+     "ci95": [
+      null,
+      null
+     ]
+    },
+    "implied_accuracy": null,
+    "topo_only": 46,
+    "topo_only_vs_deg": {
+     "n": 0,
+     "agree": null,
+     "ci95": [
+      null,
+      null
+     ]
+    },
+    "topo_only_implied": null
+   },
+   "mesa_fitted_centers": {
+    "decided": 226,
+    "vs_arc": {
+     "n": 146,
+     "agree": 0.8699,
+     "ci95": [
+      0.806,
+      0.915
+     ]
+    },
+    "vs_deg": {
+     "n": 0,
+     "agree": null,
+     "ci95": [
+      null,
+      null
+     ]
+    },
+    "implied_accuracy": null,
+    "topo_only": 80,
+    "topo_only_vs_deg": {
+     "n": 0,
+     "agree": null,
+     "ci95": [
+      null,
+      null
+     ]
+    },
+    "topo_only_implied": null
+   },
+   "mesa_offset_centers": {
+    "decided": 216,
+    "vs_arc": {
+     "n": 129,
+     "agree": 0.8372,
+     "ci95": [
+      0.764,
+      0.891
+     ]
+    },
+    "vs_deg": {
+     "n": 0,
+     "agree": null,
+     "ci95": [
+      null,
+      null
+     ]
+    },
+    "implied_accuracy": null,
+    "topo_only": 87,
+    "topo_only_vs_deg": {
+     "n": 0,
+     "agree": null,
+     "ci95": [
+      null,
+      null
+     ]
+    },
+    "topo_only_implied": null
+   }
+  },
+  {
+   "D_small_km": [
+    2,
+    3
+   ],
+   "pairs": 3754,
+   "mola": {
+    "decided": 0,
+    "vs_arc": {
+     "n": 0,
+     "agree": null,
+     "ci95": [
+      null,
+      null
+     ]
+    },
+    "vs_deg": {
+     "n": 0,
+     "agree": null,
+     "ci95": [
+      null,
+      null
+     ]
+    },
+    "implied_accuracy": null,
+    "topo_only": 0,
+    "topo_only_vs_deg": {
+     "n": 0,
+     "agree": null,
+     "ci95": [
+      null,
+      null
+     ]
+    },
+    "topo_only_implied": null
+   },
+   "mesa_catalog_centers": {
+    "decided": 164,
+    "vs_arc": {
+     "n": 90,
+     "agree": 0.7444,
+     "ci95": [
+      0.646,
+      0.823
+     ]
+    },
+    "vs_deg": {
+     "n": 1,
+     "agree": 1.0,
+     "ci95": [
+      0.207,
+      1.0
+     ]
+    },
+    "implied_accuracy": 1.0,
+    "topo_only": 74,
+    "topo_only_vs_deg": {
+     "n": 1,
+     "agree": 1.0,
+     "ci95": [
+      0.207,
+      1.0
+     ]
+    },
+    "topo_only_implied": 1.0
+   },
+   "mesa_fitted_centers": {
+    "decided": 135,
+    "vs_arc": {
+     "n": 84,
+     "agree": 0.869,
+     "ci95": [
+      0.781,
+      0.925
+     ]
+    },
+    "vs_deg": {
+     "n": 1,
+     "agree": 1.0,
+     "ci95": [
+      0.207,
+      1.0
+     ]
+    },
+    "implied_accuracy": 1.0,
+    "topo_only": 51,
+    "topo_only_vs_deg": {
+     "n": 0,
+     "agree": null,
+     "ci95": [
+      null,
+      null
+     ]
+    },
+    "topo_only_implied": null
+   },
+   "mesa_offset_centers": {
+    "decided": 162,
+    "vs_arc": {
+     "n": 103,
+     "agree": 0.9126,
+     "ci95": [
+      0.842,
+      0.953
+     ]
+    },
+    "vs_deg": {
+     "n": 0,
+     "agree": null,
+     "ci95": [
+      null,
+      null
+     ]
+    },
+    "implied_accuracy": null,
+    "topo_only": 59,
+    "topo_only_vs_deg": {
+     "n": 0,
+     "agree": null,
+     "ci95": [
+      null,
+      null
+     ]
+    },
+    "topo_only_implied": null
+   }
+  },
+  {
+   "D_small_km": [
+    3,
+    5
+   ],
+   "pairs": 3051,
+   "mola": {
+    "decided": 144,
+    "vs_arc": {
+     "n": 79,
+     "agree": 0.9367,
+     "ci95": [
+      0.86,
+      0.973
+     ]
+    },
+    "vs_deg": {
+     "n": 78,
+     "agree": 0.7821,
+     "ci95": [
+      0.678,
+      0.859
+     ]
+    },
+    "implied_accuracy": 0.855,
+    "topo_only": 65,
+    "topo_only_vs_deg": {
+     "n": 29,
+     "agree": 0.5517,
+     "ci95": [
+      0.375,
+      0.716
+     ]
+    },
+    "topo_only_implied": 0.565
+   },
+   "mesa_catalog_centers": {
+    "decided": 190,
+    "vs_arc": {
+     "n": 130,
+     "agree": 0.9462,
+     "ci95": [
+      0.893,
+      0.974
+     ]
+    },
+    "vs_deg": {
+     "n": 100,
+     "agree": 0.85,
+     "ci95": [
+      0.767,
+      0.907
+     ]
+    },
+    "implied_accuracy": 0.94,
+    "topo_only": 60,
+    "topo_only_vs_deg": {
+     "n": 27,
+     "agree": 0.6667,
+     "ci95": [
+      0.478,
+      0.814
+     ]
+    },
+    "topo_only_implied": 0.71
+   },
+   "mesa_fitted_centers": {
+    "decided": 141,
+    "vs_arc": {
+     "n": 90,
+     "agree": 0.9667,
+     "ci95": [
+      0.907,
+      0.989
+     ]
+    },
+    "vs_deg": {
+     "n": 60,
+     "agree": 0.75,
+     "ci95": [
+      0.628,
+      0.842
+     ]
+    },
+    "implied_accuracy": 0.814,
+    "topo_only": 51,
+    "topo_only_vs_deg": {
+     "n": 15,
+     "agree": 0.4667,
+     "ci95": [
+      0.248,
+      0.699
+     ]
+    },
+    "topo_only_implied": 0.458
+   },
+   "mesa_offset_centers": {
+    "decided": 195,
+    "vs_arc": {
+     "n": 138,
+     "agree": 0.942,
+     "ci95": [
+      0.89,
+      0.97
+     ]
+    },
+    "vs_deg": {
+     "n": 102,
+     "agree": 0.8137,
+     "ci95": [
+      0.727,
+      0.877
+     ]
+    },
+    "implied_accuracy": 0.894,
+    "topo_only": 57,
+    "topo_only_vs_deg": {
+     "n": 22,
+     "agree": 0.5,
+     "ci95": [
+      0.307,
+      0.693
+     ]
+    },
+    "topo_only_implied": 0.5
+   }
+  },
+  {
+   "D_small_km": [
+    5,
+    10
+   ],
+   "pairs": 3368,
+   "mola": {
+    "decided": 274,
+    "vs_arc": {
+     "n": 200,
+     "agree": 0.96,
+     "ci95": [
+      0.923,
+      0.98
+     ]
+    },
+    "vs_deg": {
+     "n": 164,
+     "agree": 0.9207,
+     "ci95": [
+      0.869,
+      0.953
+     ]
+    },
+    "implied_accuracy": 1.0,
+    "topo_only": 74,
+    "topo_only_vs_deg": {
+     "n": 31,
+     "agree": 0.8387,
+     "ci95": [
+      0.674,
+      0.929
+     ]
+    },
+    "topo_only_implied": 0.926
+   },
+   "mesa_catalog_centers": {
+    "decided": 353,
+    "vs_arc": {
+     "n": 277,
+     "agree": 0.9928,
+     "ci95": [
+      0.974,
+      0.998
+     ]
+    },
+    "vs_deg": {
+     "n": 222,
+     "agree": 0.9369,
+     "ci95": [
+      0.897,
+      0.962
+     ]
+    },
+    "implied_accuracy": 1.0,
+    "topo_only": 76,
+    "topo_only_vs_deg": {
+     "n": 34,
+     "agree": 0.7941,
+     "ci95": [
+      0.632,
+      0.897
+     ]
+    },
+    "topo_only_implied": 0.87
+   },
+   "mesa_fitted_centers": {
+    "decided": 251,
+    "vs_arc": {
+     "n": 180,
+     "agree": 0.9722,
+     "ci95": [
+      0.937,
+      0.988
+     ]
+    },
+    "vs_deg": {
+     "n": 153,
+     "agree": 0.9412,
+     "ci95": [
+      0.892,
+      0.969
+     ]
+    },
+    "implied_accuracy": 1.0,
+    "topo_only": 71,
+    "topo_only_vs_deg": {
+     "n": 27,
+     "agree": 0.7407,
+     "ci95": [
+      0.553,
+      0.868
+     ]
+    },
+    "topo_only_implied": 0.803
+   },
+   "mesa_offset_centers": {
+    "decided": 368,
+    "vs_arc": {
+     "n": 287,
+     "agree": 0.9861,
+     "ci95": [
+      0.965,
+      0.995
+     ]
+    },
+    "vs_deg": {
+     "n": 227,
+     "agree": 0.9515,
+     "ci95": [
+      0.915,
+      0.973
+     ]
+    },
+    "implied_accuracy": 1.0,
+    "topo_only": 81,
+    "topo_only_vs_deg": {
+     "n": 32,
+     "agree": 0.875,
+     "ci95": [
+      0.719,
+      0.95
+     ]
+    },
+    "topo_only_implied": 0.971
+   }
+  },
+  {
+   "D_small_km": [
+    10,
+    20
+   ],
+   "pairs": 2909,
+   "mola": {
+    "decided": 446,
+    "vs_arc": {
+     "n": 309,
+     "agree": 0.9935,
+     "ci95": [
+      0.977,
+      0.998
+     ]
+    },
+    "vs_deg": {
+     "n": 278,
+     "agree": 0.9065,
+     "ci95": [
+      0.866,
+      0.935
+     ]
+    },
+    "implied_accuracy": 1.0,
+    "topo_only": 137,
+    "topo_only_vs_deg": {
+     "n": 61,
+     "agree": 0.7541,
+     "ci95": [
+      0.633,
+      0.845
+     ]
+    },
+    "topo_only_implied": 0.819
+   },
+   "mesa_catalog_centers": {
+    "decided": 515,
+    "vs_arc": {
+     "n": 362,
+     "agree": 0.9917,
+     "ci95": [
+      0.976,
+      0.997
+     ]
+    },
+    "vs_deg": {
+     "n": 312,
+     "agree": 0.9199,
+     "ci95": [
+      0.884,
+      0.945
+     ]
+    },
+    "implied_accuracy": 1.0,
+    "topo_only": 153,
+    "topo_only_vs_deg": {
+     "n": 64,
+     "agree": 0.7969,
+     "ci95": [
+      0.683,
+      0.877
+     ]
+    },
+    "topo_only_implied": 0.873
+   },
+   "mesa_fitted_centers": {
+    "decided": 342,
+    "vs_arc": {
+     "n": 210,
+     "agree": 0.9714,
+     "ci95": [
+      0.939,
+      0.987
+     ]
+    },
+    "vs_deg": {
+     "n": 195,
+     "agree": 0.8667,
+     "ci95": [
+      0.812,
+      0.907
+     ]
+    },
+    "implied_accuracy": 0.961,
+    "topo_only": 132,
+    "topo_only_vs_deg": {
+     "n": 54,
+     "agree": 0.7037,
+     "ci95": [
+      0.572,
+      0.809
+     ]
+    },
+    "topo_only_implied": 0.756
+   },
+   "mesa_offset_centers": {
+    "decided": 508,
+    "vs_arc": {
+     "n": 362,
+     "agree": 0.9917,
+     "ci95": [
+      0.976,
+      0.997
+     ]
+    },
+    "vs_deg": {
+     "n": 312,
+     "agree": 0.9071,
+     "ci95": [
+      0.87,
+      0.935
+     ]
+    },
+    "implied_accuracy": 1.0,
+    "topo_only": 146,
+    "topo_only_vs_deg": {
+     "n": 61,
+     "agree": 0.7377,
+     "ci95": [
+      0.616,
+      0.832
+     ]
+    },
+    "topo_only_implied": 0.799
+   }
+  },
+  {
+   "D_small_km": [
+    20,
+    10000.0
+   ],
+   "pairs": 2733,
+   "mola": {
+    "decided": 653,
+    "vs_arc": {
+     "n": 433,
+     "agree": 0.9908,
+     "ci95": [
+      0.976,
+      0.996
+     ]
+    },
+    "vs_deg": {
+     "n": 358,
+     "agree": 0.8799,
+     "ci95": [
+      0.842,
+      0.91
+     ]
+    },
+    "implied_accuracy": 0.978,
+    "topo_only": 220,
+    "topo_only_vs_deg": {
+     "n": 101,
+     "agree": 0.7426,
+     "ci95": [
+      0.65,
+      0.818
+     ]
+    },
+    "topo_only_implied": 0.805
+   },
+   "mesa_catalog_centers": {
+    "decided": 682,
+    "vs_arc": {
+     "n": 456,
+     "agree": 0.9934,
+     "ci95": [
+      0.981,
+      0.998
+     ]
+    },
+    "vs_deg": {
+     "n": 370,
+     "agree": 0.8784,
+     "ci95": [
+      0.841,
+      0.908
+     ]
+    },
+    "implied_accuracy": 0.976,
+    "topo_only": 226,
+    "topo_only_vs_deg": {
+     "n": 100,
+     "agree": 0.74,
+     "ci95": [
+      0.646,
+      0.816
+     ]
+    },
+    "topo_only_implied": 0.802
+   },
+   "mesa_fitted_centers": {
+    "decided": 445,
+    "vs_arc": {
+     "n": 273,
+     "agree": 0.9853,
+     "ci95": [
+      0.963,
+      0.994
+     ]
+    },
+    "vs_deg": {
+     "n": 215,
+     "agree": 0.8326,
+     "ci95": [
+      0.777,
+      0.877
+     ]
+    },
+    "implied_accuracy": 0.918,
+    "topo_only": 172,
+    "topo_only_vs_deg": {
+     "n": 64,
+     "agree": 0.7344,
+     "ci95": [
+      0.615,
+      0.827
+     ]
+    },
+    "topo_only_implied": 0.795
+   },
+   "mesa_offset_centers": {
+    "decided": 674,
+    "vs_arc": {
+     "n": 451,
+     "agree": 0.9933,
+     "ci95": [
+      0.981,
+      0.998
+     ]
+    },
+    "vs_deg": {
+     "n": 368,
+     "agree": 0.8777,
+     "ci95": [
+      0.84,
+      0.907
+     ]
+    },
+    "implied_accuracy": 0.975,
+    "topo_only": 223,
+    "topo_only_vs_deg": {
+     "n": 99,
+     "agree": 0.7475,
+     "ci95": [
+      0.654,
+      0.823
+     ]
+    },
+    "topo_only_implied": 0.811
+   }
+  },
+  {
+   "D_small_km": [
+    3,
+    10000.0
+   ],
+   "pairs": 12061,
+   "mola": {
+    "decided": 1517,
+    "vs_arc": {
+     "n": 1021,
+     "agree": 0.9814,
+     "ci95": [
+      0.971,
+      0.988
+     ]
+    },
+    "vs_deg": {
+     "n": 878,
+     "agree": 0.8872,
+     "ci95": [
+      0.865,
+      0.907
+     ]
+    },
+    "implied_accuracy": 0.987,
+    "topo_only": 496,
+    "topo_only_vs_deg": {
+     "n": 222,
+     "agree": 0.7342,
+     "ci95": [
+      0.672,
+      0.788
+     ]
+    },
+    "topo_only_implied": 0.794
+   },
+   "mesa_catalog_centers": {
+    "decided": 1740,
+    "vs_arc": {
+     "n": 1225,
+     "agree": 0.9878,
+     "ci95": [
+      0.98,
+      0.993
+     ]
+    },
+    "vs_deg": {
+     "n": 1004,
+     "agree": 0.9014,
+     "ci95": [
+      0.881,
+      0.918
+     ]
+    },
+    "implied_accuracy": 1.0,
+    "topo_only": 515,
+    "topo_only_vs_deg": {
+     "n": 225,
+     "agree": 0.7556,
+     "ci95": [
+      0.695,
+      0.807
+     ]
+    },
+    "topo_only_implied": 0.821
+   },
+   "mesa_fitted_centers": {
+    "decided": 1179,
+    "vs_arc": {
+     "n": 753,
+     "agree": 0.9761,
+     "ci95": [
+      0.963,
+      0.985
+     ]
+    },
+    "vs_deg": {
+     "n": 623,
+     "agree": 0.862,
+     "ci95": [
+      0.833,
+      0.887
+     ]
+    },
+    "implied_accuracy": 0.955,
+    "topo_only": 426,
+    "topo_only_vs_deg": {
+     "n": 160,
+     "agree": 0.7,
+     "ci95": [
+      0.625,
+      0.766
+     ]
+    },
+    "topo_only_implied": 0.751
+   },
+   "mesa_offset_centers": {
+    "decided": 1745,
+    "vs_arc": {
+     "n": 1238,
+     "agree": 0.9855,
+     "ci95": [
+      0.977,
+      0.991
+     ]
+    },
+    "vs_deg": {
+     "n": 1009,
+     "agree": 0.8969,
+     "ci95": [
+      0.877,
+      0.914
+     ]
+    },
+    "implied_accuracy": 0.999,
+    "topo_only": 507,
+    "topo_only_vs_deg": {
+     "n": 214,
+     "agree": 0.7383,
+     "ci95": [
+      0.676,
+      0.793
+     ]
+    },
+    "topo_only_implied": 0.8
+   }
+  }
+ ],
+ "overlaps": {
+  "n": 26711,
+  "undecided_old": 10529,
+  "undecided_new": 10517,
+  "newly_decided": 137,
+  "newly_undecided": 125,
+  "reversed": 1,
+  "newly_decided_by_confidence": {
+   "low": 124,
+   "medium": 12,
+   "high": 1
+  },
+  "confidence_old": {
+   "medium": 14684,
+   "none": 10510,
+   "high": 1002,
+   "low": 496,
+   "conflict": 19
+  },
+  "confidence_new": {
+   "medium": 14467,
+   "none": 10499,
+   "high": 1220,
+   "low": 507,
+   "conflict": 18
+  },
+  "confidence_transitions": {
+   "conflict -> high": 1,
+   "conflict -> medium": 12,
+   "high -> medium": 91,
+   "low -> none": 113,
+   "medium -> conflict": 12,
+   "medium -> high": 308,
+   "none -> low": 124
+  }
+ },
+ "edges": {
+  "old": 77661,
+  "new": 77662,
+  "added": 13,
+  "dropped": 12,
+  "reversed": 0
+ },
+ "newly_decided_vs_deg": {
+  "n": 43,
+  "agree": 0.7442,
+  "ci95": [
+   0.598,
+   0.851
+  ],
+  "implied_accuracy": 0.807
+ },
+ "ctx_blind": {
+  "overlap_pairs": 76,
+  "judged": 41,
+  "combined_old": {
+   "n": 39,
+   "agree": 0.9487,
+   "ci95": [
+    0.831,
+    0.986
+   ]
+  },
+  "combined_new": {
+   "n": 39,
+   "agree": 0.9487,
+   "ci95": [
+    0.831,
+    0.986
+   ]
+  },
+  "arc": {
+   "n": 35,
+   "agree": 0.9429,
+   "ci95": [
+    0.814,
+    0.984
+   ]
+  },
+  "topo_mola": {
+   "n": 8,
+   "agree": 1.0,
+   "ci95": [
+    0.676,
+    1.0
+   ]
+  },
+  "topo_mesa": {
+   "n": 8,
+   "agree": 0.875,
+   "ci95": [
+    0.529,
+    0.978
+   ]
+  }
+ }
+}

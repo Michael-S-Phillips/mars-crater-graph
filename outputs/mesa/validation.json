@@ -1,0 +1,147 @@
+{
+  "deg_ceiling_from_containment": {
+    "q": 0.8978,
+    "n": 5452
+  },
+  "deg_check_by_method": [
+    {
+      "method": "arc",
+      "n_edges": 14467,
+      "n_with_deg": 2880,
+      "deg_agreement": 0.9,
+      "implied_accuracy": 1.0
+    },
+    {
+      "method": "topo",
+      "n_edges": 507,
+      "n_with_deg": 214,
+      "deg_agreement": 0.7383,
+      "implied_accuracy": 0.8
+    },
+    {
+      "method": "topo+arc",
+      "n_edges": 1220,
+      "n_with_deg": 792,
+      "deg_agreement": 0.9432,
+      "implied_accuracy": 1.0
+    }
+  ],
+  "deg_check_by_size": [
+    {
+      "method": "arc",
+      "D_small": "[10.0, 20.0)",
+      "n": 521,
+      "deg_agreement": 0.8733,
+      "implied_accuracy": 0.969
+    },
+    {
+      "method": "arc",
+      "D_small": "[20.0, 10000.0)",
+      "n": 426,
+      "deg_agreement": 0.8545,
+      "implied_accuracy": 0.945
+    },
+    {
+      "method": "arc",
+      "D_small": "[3.0, 5.0)",
+      "n": 988,
+      "deg_agreement": 0.916,
+      "implied_accuracy": 1.0
+    },
+    {
+      "method": "arc",
+      "D_small": "[5.0, 10.0)",
+      "n": 938,
+      "deg_agreement": 0.9179,
+      "implied_accuracy": 1.0
+    },
+    {
+      "method": "topo",
+      "D_small": "[10.0, 20.0)",
+      "n": 61,
+      "deg_agreement": 0.7377,
+      "implied_accuracy": 0.799
+    },
+    {
+      "method": "topo",
+      "D_small": "[20.0, 10000.0)",
+      "n": 99,
+      "deg_agreement": 0.7475,
+      "implied_accuracy": 0.811
+    },
+    {
+      "method": "topo",
+      "D_small": "[3.0, 5.0)",
+      "n": 22,
+      "deg_agreement": 0.5,
+      "implied_accuracy": 0.5
+    },
+    {
+      "method": "topo",
+      "D_small": "[5.0, 10.0)",
+      "n": 32,
+      "deg_agreement": 0.875,
+      "implied_accuracy": 0.971
+    },
+    {
+      "method": "topo+arc",
+      "D_small": "[10.0, 20.0)",
+      "n": 250,
+      "deg_agreement": 0.952,
+      "implied_accuracy": 1.0
+    },
+    {
+      "method": "topo+arc",
+      "D_small": "[20.0, 10000.0)",
+      "n": 268,
+      "deg_agreement": 0.9291,
+      "implied_accuracy": 1.0
+    },
+    {
+      "method": "topo+arc",
+      "D_small": "[3.0, 5.0)",
+      "n": 79,
+      "deg_agreement": 0.9114,
+      "implied_accuracy": 1.0
+    },
+    {
+      "method": "topo+arc",
+      "D_small": "[5.0, 10.0)",
+      "n": 195,
+      "deg_agreement": 0.9641,
+      "implied_accuracy": 1.0
+    }
+  ],
+  "topo_vs_arc": {
+    "n": 1238,
+    "agreement": 0.9855
+  },
+  "layered_ejecta_check": {
+    "n": 2153,
+    "younger_is_the_layered_one": 0.6605
+  },
+  "ctx_visual": {
+    "pairs_shown": 82,
+    "judgeable": 46,
+    "oriented_and_judgeable": 44,
+    "agreement": 0.9545,
+    "by_method": {
+      "arc": {
+        "n": 32,
+        "agree": 30
+      },
+      "containment": {
+        "n": 5,
+        "agree": 5
+      },
+      "topo": {
+        "n": 4,
+        "agree": 4
+      },
+      "topo+arc": {
+        "n": 3,
+        "agree": 3
+      }
+    }
+  }
+}
