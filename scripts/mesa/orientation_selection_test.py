@@ -16,6 +16,7 @@ import numpy as np, pandas as pd
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 from mcgraph.evidence import arc_test
 ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); ap.add_argument("--sims", nargs="+"); ap.add_argument("--json")
+ap.add_argument("--fit", default="63000,70,0.005", help="kappa_early,kappa_late,eps_infill of the model"); ap.add_argument("--lat", default=None, help="LO,HI: |latitude| band of the craters used"); ap.add_argument("--area-n", default="6.827976e7")
 a = ap.parse_args(); rng = np.random.default_rng(0); R = {}
 n = pd.read_csv(f"{a.out}/nodes.csv.gz", low_memory=False); ev = pd.read_parquet(f"{a.out}/pairs_evidence.parquet")
 dm = pd.read_parquet(f"{a.out}/crater_depths_matched.parquet")
@@ -24,6 +25,7 @@ env = lambda D: np.minimum(.2 * D, .28 * D ** .51)
 q = np.full(N, np.nan); q[dm.node] = dm.depth_km; q /= env(D)
 rim = ev[ev.kind.isin(["overlap", "touch"])]
 free = np.ones(N, bool); free[rim.big] = False; free[rim.small] = False
+LO, HI = (float(v) for v in (a.lat or "0,91").split(",")); band = (n.lat.abs() >= LO).to_numpy() & (n.lat.abs() < HI).to_numpy(); per = np.where(band, per, "x"); FIT = [float(v) for v in a.fit.split(",")]
 iso = free & (per == "N") & np.isfinite(arc) & (D >= 7)
 R["arc_below_0.9_nonoverlapping"] = {int(c): float((arc[iso & (D >= 10) & (deg == c)] < .9).mean()) for c in (1, 2, 3, 4)}
 ov = ev[ev.kind == "overlap"].reset_index(drop=True); b, s = ov.big.to_numpy(), ov.small.to_numpy()
@@ -66,7 +68,7 @@ def split(qb, qs, v, u):
         if m.sum(): bs = [rng.choice(h[m], m.sum()).mean() for _ in range(1000)]; out[k] = {"n": int(m.sum()), "frac": float(h[m].mean()), "ci95": np.quantile(bs, [.025, .975]).round(3).tolist()}
     return out
 R["observed_by_order"] = {"robbins": split(q[b], q[s], vv, use)}
-P = pd.read_parquet(f"{a.out}/mesa/depth_method_pairs.parquet"); P = P[(D[P.big] >= 10) & (D[P.small] >= 10)]
+P = pd.read_parquet(f"{a.out}/mesa/depth_method_pairs.parquet"); P = P[(D[P.big] >= 10) & (D[P.small] >= 10) & (per[P.big] == "N") & (per[P.small] == "N")]
 for dem in ("mola", "mesa"):
     R["observed_by_order"][dem + "_masked_p50"] = split(P[f"{dem}_big_masked_p50"].to_numpy() / env(D[P.big]), P[f"{dem}_small_masked_p50"].to_numpy() / env(D[P.small]),
         np.where(P.younger == P.small, 1, -1), np.ones(len(P), bool))
@@ -74,7 +76,7 @@ for dem in ("mola", "mesa"):
 # ---- (2) model
 if a.sims:
     src = open("scripts/sim_score_fit.py").read().split("t0 = time.time()")[0]
-    sys.argv = ["x", "--out", a.out, "--sims", *a.sims, "--scores", "work/crater_state_1_100km_1027.csv.gz", "--calib", "trend", "--ke", "63000", "--kl", "70", "--ei", "0.005", "--tag", "x"]
+    sys.argv = ["x", "--out", a.out, "--sims", *a.sims, "--scores", "work/crater_state_1_100km_1027.csv.gz", "--calib", "trend", "--ke", str(FIT[0]), "--kl", str(FIT[1]), "--ei", str(FIT[2]), "--tag", "x", "--area-n", a.area_n] + (["--lat", a.lat] if a.lat else [])
     G = {"__name__": "m", "__file__": os.path.abspath("scripts/sim_score_fit.py")}; exec(compile(src, "sim_score_fit", "exec"), G)
     pool = np.where(iso & np.isfinite(q))[0]; pool = pool[np.argsort(q[pool])]
     def fin(r1, r2, d):  # fraction of circle 1 inside circle 2
@@ -82,7 +84,7 @@ if a.sims:
     rows = {}
     for z in G["sims"]:
         sd = [p for p in a.sims if p.endswith(z["name"])][0]; xy = np.load(f"{sd}/sim_state.npz")["xy"]; L = np.sqrt(z["area"])
-        ns = G["match_ns"](z, 63000, 70, .005); al, cur = G["state"](z, ns, 63000, 70, .005)
+        ns = G["match_ns"](z, *FIT); al, cur = G["state"](z, ns, *FIT)
         o, y, DD = z["older"], z["younger"], z["D"]; m = al[o] & al[y] & ~z["contain"] & (DD[o] >= 10) & (DD[y] >= 10); o, y = o[m], y[m]
         dv = np.abs(xy[o] - xy[y]); dv = np.minimum(dv, L - dv); d = np.hypot(*dv.T); qq = cur / z["d0env"]
         sy = DD[y] <= DD[o]; B, S = np.where(sy, o, y), np.where(sy, y, o)

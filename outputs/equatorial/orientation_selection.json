@@ -1,0 +1,166 @@
+{
+ "arc_below_0.9_nonoverlapping": {
+  "1": 0.25660377358490566,
+  "2": 0.15795454545454546,
+  "3": 0.03578528827037773,
+  "4": 0.03684210526315789
+ },
+ "real": {
+  "pairs": 2290,
+  "vote_rate": 0.46855895196506553,
+  "vote_smaller_younger": 0.8136067101584343,
+  "younger_deeper": 0.8564771668219944,
+  "agrees_with_class": 0.8946564885496183
+ },
+ "placebo": {
+  "pairs": 2290.0,
+  "vote_rate": 0.42843668122270734,
+  "vote_smaller_younger": 0.8870133842587374,
+  "younger_deeper": 0.6676239814353926,
+  "agrees_with_class": 0.7601223259313463
+ },
+ "arc_vs_topo": {
+  "topo+1_arc+1": 790,
+  "topo+1_arc-1": 7,
+  "topo-1_arc+1": 12,
+  "topo-1_arc-1": 212
+ },
+ "topo_oriented_pairs_10km": {
+  "n": 1099,
+  "older_loss_over_overlap_quantiles": [
+   0.82,
+   0.92,
+   1.09,
+   1.64,
+   2.53
+  ],
+  "older_loss_below_half": 0.009018036072144289,
+  "younger_loss_below_half": 0.7316176470588235
+ },
+ "observed_by_order": {
+  "robbins": {
+   "smaller_younger": {
+    "n": 871,
+    "frac": 0.8495981630309989,
+    "ci95": [
+     0.825,
+     0.873
+    ]
+   },
+   "larger_younger": {
+    "n": 200,
+    "frac": 0.885,
+    "ci95": [
+     0.845,
+     0.93
+    ]
+   },
+   "undecided_smaller_deeper": {
+    "n": 1219,
+    "frac": 0.5627563576702215,
+    "ci95": [
+     0.535,
+     0.59
+    ]
+   }
+  },
+  "mola_masked_p50": {
+   "smaller_younger": {
+    "n": 609,
+    "frac": 0.8078817733990148,
+    "ci95": [
+     0.777,
+     0.839
+    ]
+   },
+   "larger_younger": {
+    "n": 198,
+    "frac": 0.9191919191919192,
+    "ci95": [
+     0.879,
+     0.955
+    ]
+   }
+  },
+  "mesa_masked_p50": {
+   "smaller_younger": {
+    "n": 609,
+    "frac": 0.8095238095238095,
+    "ci95": [
+     0.777,
+     0.839
+    ]
+   },
+   "larger_younger": {
+    "n": 198,
+    "frac": 0.9141414141414141,
+    "ci95": [
+     0.874,
+     0.949
+    ]
+   }
+  }
+ },
+ "model": {
+  "loss_1.0": {
+   "pairs": 2691.3333333333335,
+   "vote_rate": 0.7799888449026708,
+   "smaller_younger_all": 0.7517826595701823,
+   "smaller_younger_voted": 0.8242171064127185,
+   "votes_correct": 1.0,
+   "younger_deeper_all_true_order": 0.5728881367201589,
+   "younger_deeper_voted": 0.5579776865910125,
+   "younger_deeper_voted_true_order": 0.5579776865910125,
+   "younger_deeper_if_smaller_younger": 0.47200780415451354,
+   "younger_deeper_if_larger_younger": 0.8783916916688049
+  },
+  "loss_0.7": {
+   "pairs": 2691.3333333333335,
+   "vote_rate": 0.7303427718930863,
+   "smaller_younger_all": 0.7517826595701823,
+   "smaller_younger_voted": 0.8275276158567956,
+   "votes_correct": 1.0,
+   "younger_deeper_all_true_order": 0.5728881367201589,
+   "younger_deeper_voted": 0.5673218876705071,
+   "younger_deeper_voted_true_order": 0.5673218876705071,
+   "younger_deeper_if_smaller_younger": 0.47200780415451354,
+   "younger_deeper_if_larger_younger": 0.8783916916688049
+  },
+  "loss_0.3": {
+   "pairs": 2691.3333333333335,
+   "vote_rate": 0.34561311061853317,
+   "smaller_younger_all": 0.7517826595701823,
+   "smaller_younger_voted": 0.8885220731644465,
+   "votes_correct": 0.9544696336232796,
+   "younger_deeper_all_true_order": 0.5728881367201589,
+   "younger_deeper_voted": 0.4666228205830358,
+   "younger_deeper_voted_true_order": 0.47928972894035876,
+   "younger_deeper_if_smaller_younger": 0.47200780415451354,
+   "younger_deeper_if_larger_younger": 0.8783916916688049
+  },
+  "loss_0.0": {
+   "pairs": 2691.3333333333335,
+   "vote_rate": 0.36546936145084236,
+   "smaller_younger_all": 0.7517826595701823,
+   "smaller_younger_voted": 0.912410260062629,
+   "votes_correct": 0.7393095702242567,
+   "younger_deeper_all_true_order": 0.5728881367201589,
+   "younger_deeper_voted": 0.38778016551639755,
+   "younger_deeper_voted_true_order": 0.5427305580428564,
+   "younger_deeper_if_smaller_younger": 0.47200780415451354,
+   "younger_deeper_if_larger_younger": 0.8783916916688049
+  },
+  "loss_empirical": {
+   "pairs": 2691.3333333333335,
+   "vote_rate": 0.7686525289201346,
+   "smaller_younger_all": 0.7517826595701823,
+   "smaller_younger_voted": 0.8259465339034873,
+   "votes_correct": 0.9995287464655984,
+   "younger_deeper_all_true_order": 0.5728881367201589,
+   "younger_deeper_voted": 0.5592883554531695,
+   "younger_deeper_voted_true_order": 0.5594454399646366,
+   "younger_deeper_if_smaller_younger": 0.47200780415451354,
+   "younger_deeper_if_larger_younger": 0.8783916916688049
+  }
+ }
+}
